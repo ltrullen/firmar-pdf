@@ -13,6 +13,7 @@ const els = {
   exportSignatures: document.querySelector('#exportSignatures'),
   importInput: document.querySelector('#importInput'),
   sizeRange: document.querySelector('#sizeRange'),
+  acceptPlacement: document.querySelector('#acceptPlacement'),
   duplicatePlacement: document.querySelector('#duplicatePlacement'),
   deletePlacement: document.querySelector('#deletePlacement'),
   downloadStamped: document.querySelector('#downloadStamped'),
@@ -443,7 +444,7 @@ els.overlay.addEventListener('pointerdown', (event) => {
   state.selectedPlacementId = placement.id;
   renderPlacements();
   updateControls();
-  setStatus('Firma colocada. Arrástrala para ajustar el sitio y usa el control de tamaño si hace falta.');
+  setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar colocación» cuando esté en su sitio.');
 });
 
 function startDrag(event, placement) {
@@ -483,6 +484,20 @@ els.sizeRange.addEventListener('input', () => {
   renderPlacements();
 });
 
+els.acceptPlacement.addEventListener('click', () => {
+  if (!selectedPlacement()) return;
+  state.selectedPlacementId = null;
+  renderPlacements();
+  updateControls();
+  setStatus('Colocación aceptada. Puedes colocar otra firma, cambiar de página o descargar el PDF.');
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && selectedPlacement() && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+    els.acceptPlacement.click();
+  }
+});
+
 els.deletePlacement.addEventListener('click', () => {
   const placement = selectedPlacement();
   if (!placement) return;
@@ -513,6 +528,7 @@ function updateControls() {
   const placement = selectedPlacement();
   els.sizeRange.disabled = !placement;
   if (placement) els.sizeRange.value = String(Math.round(placement.width * 100));
+  els.acceptPlacement.disabled = !placement;
   els.duplicatePlacement.disabled = !placement;
   els.deletePlacement.disabled = !placement;
   els.downloadStamped.disabled = !(state.pdfDoc && state.placements.length);
