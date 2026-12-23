@@ -716,14 +716,15 @@ function bytesToBase64(bytes) {
 }
 
 function showDownload(bytes, fileName, message) {
-  els.downloadArea.innerHTML = '';
+  els.downloadArea.innerHTML = '<span class="button primary dimmed" aria-disabled="true">⬇ Descargar resultado</span>';
   const blob = new Blob([bytes], { type: 'application/pdf' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.className = 'button primary';
   link.href = url;
   link.download = fileName;
-  link.textContent = `Descargar ${fileName}`;
+  link.textContent = '⬇ Descargar resultado';
+  link.title = fileName;
   els.downloadArea.append(link);
   setStatus(message);
 }
@@ -769,7 +770,7 @@ async function digitalRectInPdfPoints() {
 
 els.signCertificate.addEventListener('click', async () => {
   document.querySelectorAll('details.menu').forEach((m) => { m.open = false; });
-  els.downloadArea.innerHTML = '';
+  els.downloadArea.innerHTML = '<span class="button primary dimmed" aria-disabled="true">⬇ Descargar resultado</span>';
   try {
     let bytes;
     let fileName;

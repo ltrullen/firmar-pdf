@@ -352,3 +352,20 @@ details.menu[open] .menu-panel {
 .statusbar { top: 4.15rem; z-index: 45; }
 #downloadArea { display: flex; align-items: center; }
 #downloadArea a { margin-top: 0; }
+
+/* Barra de estado abajo; todos los botones arriba */
+.statusbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0; top: auto;
+  z-index: 60;
+  background: #fff7ed;
+  border-top: 1px solid #fed7aa;
+  padding: 0.45rem clamp(1rem, 4vw, 2.5rem);
+  align-items: center;
+}
+.statusbar .status { background: none; border: none; padding: 0; }
+.statusbar .pdf-name { margin-left: auto; white-space: nowrap; }
+body { padding-bottom: 3.2rem; }
+.button.dimmed { opacity: 0.45; pointer-events: none; }
+button:disabled { opacity: 0.45; }
+#downloadArea a.button { margin-top: 0; text-decoration: none; }
