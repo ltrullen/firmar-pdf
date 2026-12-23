@@ -15,6 +15,8 @@ La primera prueba ya ha funcionado en Windows con Chrome y AutoFirma 1.9: la pá
 
 Todavía no es el editor completo ni una aplicación terminada.
 
+Queda un problema práctico importante: la mayoría de destinatarios abrirá el PDF en Adobe, y Adobe puede mostrar un aviso amarillo si no confía en el emisor del certificado, aunque la firma sea válida. Hay que investigar cómo hacer la firma lo más amable posible para Adobe: cadena completa de certificados, información de revocación, sello de tiempo y validación a largo plazo (PAdES-LT), además de comprobar el papel de la lista de confianza europea (EUTL) en Adobe.
+
 ## Probarla
 
 Necesitas AutoFirma instalado, preferiblemente la versión 1.9 o posterior.
