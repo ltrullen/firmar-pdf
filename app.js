@@ -162,6 +162,7 @@ function renderSignatures() {
     card.append(left, remove);
     const choose = () => {
       state.selectedSignatureId = signature.id;
+      document.querySelectorAll('details.menu').forEach((menu) => { menu.open = false; });
       renderSignatures();
       setStatus(state.pdfDoc
         ? `Firma «${signature.name}» elegida. Haz clic en el documento donde quieras colocarla.`

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>firmar-pdf — Firmar un PDF sin líos</title>
   <meta name="description" content="Editor libre y gratuito para firmar PDFs con firmas de tampón guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
-  <link rel="stylesheet" href="styles.css?v=20261223-7">
+  <link rel="stylesheet" href="styles.css?v=20261223-8">
 </head>
 <body>
   <nav class="toolbar" aria-label="Herramientas">
@@ -89,6 +89,18 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/autoscript.js"></script>
-  <script type="module" src="app.js?v=20261223-7"></script>
+  <script type="module" src="app.js?v=20261223-8"></script>
+  <script>
+    // Solo un menú abierto a la vez; clic fuera lo cierra.
+    const menus = document.querySelectorAll('details.menu');
+    menus.forEach((menu) => {
+      menu.addEventListener('toggle', () => {
+        if (menu.open) menus.forEach((other) => { if (other !== menu) other.open = false; });
+      });
+    });
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('details.menu')) menus.forEach((menu) => { menu.open = false; });
+    });
+  </script>
 </body>
 </html>
