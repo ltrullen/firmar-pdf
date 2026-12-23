@@ -36,7 +36,7 @@ Para la firma digital necesitas AutoFirma instalado, preferiblemente la versión
 3. Elige tu certificado en la ventana de AutoFirma e introduce tu PIN o contraseña allí, nunca en esta página.
 4. Descarga el PDF firmado.
 
-La firma digital **no se ve en la vista previa** hasta que la colocas: por defecto aparecerá al final de la última página del PDF firmado, o donde pongas su recuadro con **Colocar la firma digital** dentro del menú **Certificado**. Si has colocado firmas de tampón, se incluirán en el documento antes de sellarlo con el certificado.
+Al abrir un PDF, la última página muestra una **simulación** del recuadro de la firma digital, listo para arrastrar; **Colocar la firma digital**, en el menú **Certificado**, te lleva directamente a él. Si has colocado firmas de tampón, se incluirán en el documento antes de sellarlo con el certificado.
 
 La página no configura servidores intermedios de AutoFirma: la comunicación entre la página y AutoFirma se produce localmente en tu ordenador, y tu certificado y tu clave privada nunca salen de él ni pasan por esta aplicación.
 

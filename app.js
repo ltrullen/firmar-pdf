@@ -294,7 +294,7 @@ async function openPdf(file) {
     state.pageNumber = 1;
     state.placements = [];
     state.selectedPlacementId = null;
-    state.digitalPlacement = null;
+    state.digitalPlacement = { page: state.pdfDoc.numPages, x: 0.07, y: 0.86, width: 0.44 };
     state.digitalSelected = false;
     els.pdfName.textContent = `${file.name} · ${state.pdfDoc.numPages} página${state.pdfDoc.numPages === 1 ? '' : 's'}`;
     await renderPage();
@@ -406,7 +406,8 @@ function renderPlacements() {
     element.style.top = `${state.digitalPlacement.y * 100}%`;
     element.style.width = `${state.digitalPlacement.width * 100}%`;
     element.style.height = `${digitalHeightFraction() * 100}%`;
-    element.textContent = 'Firma digital · se verá aquí';
+    const hoy = new Date().toLocaleDateString('es-ES');
+    element.innerHTML = `<span>✍ Firma digital (simulación)<br>Firmado por tu certificado el ${hoy}<br><small>Arrástrame a mi sitio</small></span>`;
     element.addEventListener('pointerdown', startDragDigital);
     els.overlay.append(element);
   }
@@ -521,7 +522,7 @@ els.placeDigital?.addEventListener('click', async () => {
   state.selectedPlacementId = null;
   renderPlacements();
   updateControls();
-  document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+  document.querySelectorAll('details.menu').forEach((m) => { m.open = false; });
   setStatus('Recuadro de la firma digital en la última página. Arrástralo a su sitio, ajusta su tamaño si hace falta y pulsa «Aceptar». Después firma con certificado.');
 });
 
@@ -568,7 +569,7 @@ document.addEventListener('keydown', (event) => {
 
 els.deletePlacement.addEventListener('click', () => {
   if (state.digitalSelected && state.digitalPlacement) {
-    state.digitalPlacement = null;
+    state.digitalPlacement = { page: state.pdfDoc.numPages, x: 0.07, y: 0.86, width: 0.44 };
     state.digitalSelected = false;
     renderPlacements();
     updateControls();
@@ -770,8 +771,8 @@ els.signCertificate.addEventListener('click', async () => {
       bytes = state.placements.length ? await buildStampedPdfBytes() : state.pdfBytes;
       fileName = outputName('firmado-con-certificado');
       setStatus(state.placements.length
-        ? 'He incluido tus firmas de tampón. Abriendo AutoFirma: elige tu certificado en su ventana. Recuerda: la firma digital no se ve en la vista previa; aparecerá al final de la última página del PDF firmado…'
-        : 'Abriendo AutoFirma: elige tu certificado en su ventana. Recuerda: la firma digital no se ve en la vista previa; aparecerá al final de la última página del PDF firmado…');
+        ? 'He incluido tus firmas de tampón. Abriendo AutoFirma: elige tu certificado en su ventana. La firma digital aparecerá donde dejaste su recuadro…'
+        : 'Abriendo AutoFirma: elige tu certificado en su ventana. La firma digital aparecerá donde dejaste su recuadro…');
     } else {
       bytes = dataUrlToBytes(`data:application/pdf;base64,${TEST_PDF_B64}`);
       fileName = 'documento-de-prueba-firmado.pdf';
