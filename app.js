@@ -607,11 +607,12 @@ els.duplicatePlacement.addEventListener('click', () => {
 
 function updateControls() {
   const placement = selectedPlacement();
-  els.sizeRange.disabled = !placement;
+  const digital = state.digitalSelected && state.digitalPlacement;
+  els.sizeRange.disabled = !(placement || digital);
   if (placement) els.sizeRange.value = String(Math.round(placement.width * 100));
   els.acceptPlacement.disabled = !(placement || digital);
   els.duplicatePlacement.disabled = !placement;
-  els.deletePlacement.disabled = !placement;
+  els.deletePlacement.disabled = !(placement || digital);
   els.downloadStamped.disabled = !(state.pdfDoc && state.placements.length);
 }
 
