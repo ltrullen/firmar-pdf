@@ -294,3 +294,14 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
   position: fixed;
   z-index: 200;
 }
+
+/* Menús en flujo, bajo la barra: siempre visibles al abrirse */
+.menu { display: contents; }
+.menu.open .menu-panel {
+  position: static;
+  display: block;
+  order: 99;
+  flex: 1 1 100%;
+  width: auto;
+  max-height: none;
+}
