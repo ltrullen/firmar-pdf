@@ -768,6 +768,7 @@ async function digitalRectInPdfPoints() {
 }
 
 els.signCertificate.addEventListener('click', async () => {
+  document.querySelectorAll('details.menu').forEach((m) => { m.open = false; });
   els.downloadArea.innerHTML = '';
   try {
     let bytes;
