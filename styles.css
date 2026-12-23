@@ -369,3 +369,8 @@ body { padding-bottom: 3.2rem; }
 .button.dimmed { opacity: 0.45; pointer-events: none; }
 button:disabled { opacity: 0.45; }
 #downloadArea a.button { margin-top: 0; text-decoration: none; }
+
+/* Una sola fila de botones */
+.toolbar { flex-wrap: nowrap; gap: 0.35rem; padding-left: 0.8rem; padding-right: 0.8rem; }
+.toolbar .button { padding: 0.42rem 0.65rem; font-size: 0.95rem; }
+.brand { font-size: 1.05rem; }

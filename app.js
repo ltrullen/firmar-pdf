@@ -716,7 +716,7 @@ function bytesToBase64(bytes) {
 }
 
 function showDownload(bytes, fileName, message) {
-  els.downloadArea.innerHTML = '<span class="button primary dimmed" aria-disabled="true">⬇ Descargar resultado</span>';
+  els.downloadArea.innerHTML = '';
   const blob = new Blob([bytes], { type: 'application/pdf' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
