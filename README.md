@@ -11,7 +11,7 @@ Sin cuentas, sin suscripciones y sin subir los documentos a un servidor.
 
 Proyecto en su primera prueba técnica.
 
-La primera prueba ya ha funcionado en Windows con Chrome y AutoFirma 1.9: la página entregó un PDF a AutoFirma, AutoFirma lo firmó con el certificado de la persona usuaria en formato PAdES y el PDF firmado volvió a la página para descargarlo. Adobe detectó la firma y confirmó que el documento no había sido modificado después de firmar; la identidad aparecía como desconocida porque Adobe no confiaba en la cadena del certificado en su propia lista, y la hora procedía del reloj del equipo, sin sello de tiempo.
+La primera prueba ya ha funcionado en Windows con Chrome y AutoFirma 1.9: la página entregó un PDF a AutoFirma, AutoFirma lo firmó con el certificado de la persona usuaria en formato PAdES y el PDF firmado volvió a la página para descargarlo. Adobe detectó la firma y confirmó que el documento no había sido modificado después de firmar; la identidad aparecía como desconocida porque Adobe no confiaba en la cadena del certificado en su propia lista, y la hora procedía del reloj del equipo, sin sello de tiempo. La validación posterior en VALIDe, el servicio oficial de la Administración española, fue correcta.
 
 Todavía no es el editor completo ni una aplicación terminada.
 
