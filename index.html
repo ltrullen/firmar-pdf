@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>firmar-pdf — Firmar un PDF sin líos</title>
-  <meta name="description" content="Editor libre y gratuito para firmar PDFs con firmas de tampón guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
-  <link rel="stylesheet" href="styles.css?v=20261223-11">
+  <meta name="description" content="Editor libre y gratuito para firmar PDFs con tus firmas guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
+  <link rel="stylesheet" href="styles.css?v=20261223-12">
 </head>
 <body>
   <nav class="toolbar" aria-label="Herramientas">
@@ -15,7 +15,7 @@
     <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
 
     <details class="menu">
-      <summary class="button menu-button" data-help="2. Tus firmas escaneadas guardadas en este navegador. Puedes guardar varias. Elige una y haz clic en el documento para colocarla.">✍️ Tampón ▾</summary>
+      <summary class="button menu-button" data-help="2. Tus firmas escaneadas guardadas en este navegador. Puedes guardar varias. Elige una y haz clic en el documento para colocarla.">✍️ Mi firma ▾</summary>
       <div class="menu-panel">
         <p class="muted">Guarda varias firmas escaneadas. Quedan en este navegador, en tu ordenador; no se suben a ningún sitio.</p>
         <label class="button" for="signatureInput">Añadir una firma</label>
@@ -42,8 +42,8 @@
     </details>
 
     <button id="deletePlacement" class="button danger" type="button" disabled data-help="Quita del documento la firma seleccionada. Sigue guardada en tu lista.">🗑 Quitar</button>
-    <button id="acceptPlacement" class="button" type="button" disabled data-help="4. Fija la firma de tampón en su sitio. También vale pulsar Intro.">✓ Aceptar</button>
-    <button id="downloadStamped" class="button primary" type="button" disabled data-help="Descarga el PDF solo con tus firmas de tampón, sin certificado. Se activa cuando colocas una firma.">⬇ Descargar tampón</button>
+    <button id="acceptPlacement" class="button" type="button" disabled data-help="4. Fija tu firma en su sitio. También vale pulsar Intro.">✓ Aceptar</button>
+    <button id="downloadStamped" class="button primary" type="button" disabled data-help="Descarga el PDF solo con tus firmas, sin certificado. Se activa cuando colocas una firma.">⬇ Descargar con mi firma</button>
 
     <details class="menu">
       <summary class="button primary menu-button" data-help="O bien: la firma digital oficial con tu certificado instalado, mediante AutoFirma.">🔏 Certificado ▾</summary>
@@ -52,7 +52,7 @@
         <p class="notice">En la última página verás una <strong>simulación</strong> de la firma digital: puedes arrastrarla a su sitio. El texto real lo pone AutoFirma con tu certificado al firmar.</p>
         <button id="placeDigital" class="button wide" type="button" data-help="Coloca en el documento el recuadro donde aparecerá la firma digital, para que no tape nada importante.">Colocar la firma digital</button>
         <button id="signCertificate" class="button primary wide" type="button">Firmar y descargar</button>
-        <p class="muted small">Si no has abierto ningún PDF, se firmará el documento de prueba incluido. Si has colocado firmas de tampón, se incluirán antes de sellar con el certificado.</p>
+        <p class="muted small">Si no has abierto ningún PDF, se firmará el documento de prueba incluido. Si has colocado tus firmas, se incluirán antes de sellar con el certificado.</p>
       </div>
     </details>
 
@@ -60,7 +60,7 @@
   </nav>
 
   <section class="statusbar" aria-live="polite">
-    <p id="status" class="status">Listo. Abre un PDF o añade tu primera firma de tampón.</p>
+    <p id="status" class="status">Listo. Abre un PDF o añade tu primera firma.</p>
     <div id="downloadArea"></div>
   </section>
 
@@ -84,12 +84,12 @@
   </main>
 
   <footer>
-    <p>firmar-pdf es un servicio público, gratuito y libre, publicado bajo la licencia europea EUPL-1.2. La firma de tampón es una imagen colocada en el documento; la firma con certificado es la firma electrónica oficial; en la vista previa se muestra una simulación de su recuadro para colocarla. Si tu lector de PDF muestra un aviso amarillo con una firma válida, actualiza sus listas de confianza europeas en sus preferencias.</p>
+    <p>firmar-pdf es un servicio público, gratuito y libre, publicado bajo la licencia europea EUPL-1.2. Tu firma guardada es una imagen colocada en el documento; la firma con certificado es la firma electrónica oficial; en la vista previa se muestra una simulación de su recuadro para colocarla. Si tu lector de PDF muestra un aviso amarillo con una firma válida, actualiza sus listas de confianza europeas en sus preferencias.</p>
   </footer>
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/autoscript.js"></script>
-  <script type="module" src="app.js?v=20261223-11"></script>
+  <script type="module" src="app.js?v=20261223-12"></script>
   <script>
     // Solo un menú abierto a la vez; clic fuera lo cierra.
     const menus = document.querySelectorAll('details.menu');

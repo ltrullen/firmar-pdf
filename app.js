@@ -301,7 +301,7 @@ async function openPdf(file) {
     updateControls();
     setStatus(selectedSignature()
       ? 'Documento abierto. Haz clic donde quieras colocar la firma elegida.'
-      : 'Documento abierto. Añade o elige una firma de tampón, o firma con certificado.');
+      : 'Documento abierto. Añade o elige una de tus firmas, o firma con certificado.');
   } catch (error) {
     console.error(error);
     setStatus('No he podido abrir ese PDF. Si tiene contraseña, quítasela primero en tu lector habitual.');
@@ -383,7 +383,7 @@ els.nextPage.addEventListener('click', async () => {
   }
 });
 
-// ---------- Colocar firmas de tampón ----------
+// ---------- Colocar tus firmas ----------
 function placementHeightFraction(placement) {
   const signature = state.signatures.find((s) => s.id === placement.signatureId);
   if (!signature || !state.viewport) return placement.width * 0.35;
@@ -433,7 +433,7 @@ els.overlay.addEventListener('pointerdown', (event) => {
   if (event.target !== els.overlay) return;
   const signature = selectedSignature();
   if (!signature) {
-    setStatus('Primero añade o elige una firma de tampón.');
+    setStatus('Primero añade o elige una de tus firmas.');
     return;
   }
   const rect = els.overlay.getBoundingClientRect();
@@ -616,7 +616,7 @@ function updateControls() {
   els.downloadStamped.disabled = !(state.pdfDoc && state.placements.length);
 }
 
-// ---------- Generar el PDF con tampón ----------
+// ---------- Generar el PDF con tu firma ----------
 function dataUrlToBytes(dataUrl) {
   const base64 = dataUrl.split(',')[1];
   const binary = atob(base64);
@@ -695,10 +695,10 @@ function downloadBlob(blob, fileName) {
 
 els.downloadStamped.addEventListener('click', async () => {
   try {
-    setStatus('Preparando el PDF con tu firma de tampón…');
+    setStatus('Preparando el PDF con tu firma…');
     const bytes = await buildStampedPdfBytes();
     downloadBlob(new Blob([bytes], { type: 'application/pdf' }), outputName('firmado'));
-    setStatus('PDF descargado con tu firma de tampón. Ábrelo y comprueba que ha quedado donde querías.');
+    setStatus('PDF descargado con tu firma. Ábrelo y comprueba que ha quedado donde querías.');
   } catch (error) {
     console.error(error);
     setStatus('No he podido generar el PDF firmado. Si el documento tiene contraseña o está dañado, prueba con otra copia.');
@@ -776,7 +776,7 @@ els.signCertificate.addEventListener('click', async () => {
       bytes = state.placements.length ? await buildStampedPdfBytes() : state.pdfBytes;
       fileName = outputName('firmado-con-certificado');
       setStatus(state.placements.length
-        ? 'He incluido tus firmas de tampón. Abriendo AutoFirma: elige tu certificado en su ventana. La firma digital aparecerá donde dejaste su recuadro…'
+        ? 'He incluido tus firmas. Abriendo AutoFirma: elige tu certificado en su ventana. La firma digital aparecerá donde dejaste su recuadro…'
         : 'Abriendo AutoFirma: elige tu certificado en su ventana. La firma digital aparecerá donde dejaste su recuadro…');
     } else {
       bytes = dataUrlToBytes(`data:application/pdf;base64,${TEST_PDF_B64}`);

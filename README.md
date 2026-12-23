@@ -2,7 +2,7 @@
 
 Servicio público, gratuito y libre para firmar archivos PDF:
 
-- con varias firmas de tampón guardadas en el navegador;
+- con varias tus firmas guardadas en el navegador;
 - con firma digital mediante el certificado instalado, usando AutoFirma en España.
 
 Sin cuentas, sin suscripciones y sin subir los documentos a un servidor. Todo ocurre en el ordenador de la persona usuaria.
@@ -15,17 +15,17 @@ La aplicación está publicada en:
 
 También puede servirse la carpeta del proyecto con cualquier servidor web estático local. No se recomienda abrir `index.html` directamente como fichero, porque el navegador puede impedir cargar algunos componentes y AutoFirma espera una página web.
 
-### Firmar con tampón
+### Firmar con tu firma
 
 1. **Abrir**: elige el PDF que quieres firmar.
-2. **Tampón**: añade una imagen de tu firma escaneada y ponle un nombre. Se recomienda PNG con fondo transparente, para que no tape el texto del documento. Puedes guardar varias firmas; quedan guardadas solo en ese navegador y ese ordenador.
+2. **Mi firma**: añade una imagen de tu firma escaneada y ponle un nombre. Se recomienda PNG con fondo transparente, para que no tape el texto del documento. Puedes guardar varias firmas; quedan guardadas solo en ese navegador y ese ordenador.
 3. Haz clic en el documento donde quieras colocar la firma elegida. Puedes arrastrarla, ajustar su tamaño con **Tamaño**, duplicarla o quitarla con **Quitar**.
 4. **Aceptar**: fija la firma en su sitio. También vale pulsar Intro.
-5. **Descargar**: baja el PDF con tus firmas de tampón ya colocadas.
+5. **Descargar con mi firma**: baja el PDF con tus firmas ya colocadas.
 
-Las firmas guardadas se pueden exportar e importar desde el menú **Tampón**, como copia de seguridad o para llevarlas a otro ordenador o navegador. Esa copia contiene las imágenes de tus firmas: guárdala en un sitio seguro.
+Las firmas guardadas se pueden exportar e importar desde el menú **Mi firma**, como copia de seguridad o para llevarlas a otro ordenador o navegador. Esa copia contiene las imágenes de tus firmas: guárdala en un sitio seguro.
 
-La firma de tampón es una imagen colocada en el documento. No es una firma electrónica con certificado.
+Tu firma guardada es una imagen colocada en el documento. No es una firma electrónica con certificado.
 
 ### Firmar con certificado
 
@@ -36,7 +36,7 @@ Para la firma digital necesitas AutoFirma instalado, preferiblemente la versión
 3. Elige tu certificado en la ventana de AutoFirma e introduce tu PIN o contraseña allí, nunca en esta página.
 4. Descarga el PDF firmado.
 
-Al abrir un PDF, la última página muestra una **simulación** del recuadro de la firma digital, listo para arrastrar; **Colocar la firma digital**, en el menú **Certificado**, te lleva directamente a él. Si has colocado firmas de tampón, se incluirán en el documento antes de sellarlo con el certificado.
+Al abrir un PDF, la última página muestra una **simulación** del recuadro de la firma digital, listo para arrastrar; **Colocar la firma digital**, en el menú **Certificado**, te lleva directamente a él. Si has colocado tus firmas, se incluirán en el documento antes de sellarlo con el certificado.
 
 La página no configura servidores intermedios de AutoFirma: la comunicación entre la página y AutoFirma se produce localmente en tu ordenador, y tu certificado y tu clave privada nunca salen de él ni pasan por esta aplicación.
 
@@ -48,7 +48,7 @@ Primera versión, probada en Windows con Chrome y AutoFirma 1.9:
 
 - La firma con certificado produce un PDF en formato PAdES que el servicio oficial de validación VALIDe reconoce como válido.
 - El documento firmado se abre correctamente en el lector de PDF habitual cuando su lista de confianza europea está actualizada.
-- La firma de tampón permite guardar varias firmas, colocarlas en cualquier página, ajustar su tamaño y descargar el resultado.
+- Tu firma guardada permite guardar varias firmas, colocarlas en cualquier página, ajustar su tamaño y descargar el resultado.
 
 Todavía es una primera versión. Mejoras previstas:
 
@@ -56,8 +56,8 @@ Todavía es una primera versión. Mejoras previstas:
 ## Principios
 
 - Firmar un PDF y nada más.
-- Las dos formas de firmar, tampón y certificado, bien a la vista y en orden de flujo.
-- Varias firmas de tampón guardadas localmente en el navegador, con copia exportable.
+- Las dos formas de firmar, tu firma y el certificado, bien a la vista y en orden de flujo.
+- Varias tus firmas guardadas localmente en el navegador, con copia exportable.
 - El certificado y su clave privada nunca salen del ordenador ni pasan por esta aplicación.
 - Los documentos no se suben a ningún servidor.
 - Código abierto para que cualquiera pueda comprobar lo anterior.
@@ -71,7 +71,7 @@ La aplicación es una página web estática, sin paso de compilación:
 - `index.html`, `styles.css` y `app.js`: la aplicación.
 - `vendor/autoscript.js`: cliente oficial que invoca AutoFirma en el ordenador de la persona usuaria.
 - `vendor/pdf.min.mjs` y `vendor/pdf.worker.min.mjs`: PDF.js, para mostrar el documento.
-- `vendor/pdf-lib.min.js`: pdf-lib, para colocar las firmas de tampón y generar el PDF resultante.
+- `vendor/pdf-lib.min.js`: pdf-lib, para colocar las tus firmas y generar el PDF resultante.
 
 Los componentes de terceros se incluyen sin modificar, con sus licencias y huellas SHA-256 registradas en `THIRD_PARTY.md`.
 
