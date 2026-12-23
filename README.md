@@ -52,8 +52,6 @@ Primera versión, probada en Windows con Chrome y AutoFirma 1.9:
 
 Todavía es una primera versión. Mejoras previstas:
 
-- Firma a largo plazo (PAdES-LT): cadena completa de certificados, información de revocación y sello de tiempo dentro del propio PDF.
-- Decidir la licencia del código propio antes de anunciar una primera versión pública.
 
 ## Principios
 
@@ -79,4 +77,4 @@ Los componentes de terceros se incluyen sin modificar, con sus licencias y huell
 
 ## Licencia
 
-La licencia del código propio se decidirá antes de la primera versión pública. Los componentes de terceros conservan sus propias licencias; véase `THIRD_PARTY.md`.
+El código propio de firmar-pdf se publica bajo la **European Union Public Licence, versión 1.2 o posterior (EUPL-1.2)**, la licencia de software libre de la Comisión Europea pensada para el software público en Europa. El texto completo está en `LICENSE`. Los componentes de terceros conservan sus propias licencias; véase `THIRD_PARTY.md`.
