@@ -17,6 +17,7 @@ const els = {
   duplicatePlacement: document.querySelector('#duplicatePlacement'),
   deletePlacement: document.querySelector('#deletePlacement'),
   downloadStamped: document.querySelector('#downloadStamped'),
+  placeDigital: document.querySelector('#placeDigital'),
   signCertificate: document.querySelector('#signCertificate'),
   status: document.querySelector('#status'),
   downloadArea: document.querySelector('#downloadArea'),
@@ -39,6 +40,8 @@ const state = {
   viewport: null,
   placements: [], // {id, signatureId, page, x, y, width} x/y/width as fractions of displayed page; y from top
   selectedPlacementId: null,
+  digitalPlacement: null, // {page, x, y, width} fracciones de la página visible
+  digitalSelected: false,
   renderTask: null,
 };
 
@@ -186,12 +189,14 @@ function imageFileToPngDataUrl(file) {
         const canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
         canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const cleaned = removeWhiteBackgroundAndTrim(canvas);
         URL.revokeObjectURL(url);
         resolve({
-          dataUrl: canvas.toDataURL('image/png'),
-          width: canvas.width,
-          height: canvas.height,
+          dataUrl: cleaned.toDataURL('image/png'),
+          width: cleaned.width,
+          height: cleaned.height,
         });
       } catch (error) {
         URL.revokeObjectURL(url);
@@ -204,6 +209,48 @@ function imageFileToPngDataUrl(file) {
     };
     img.src = url;
   });
+}
+
+function removeWhiteBackgroundAndTrim(canvas) {
+  const ctx = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+  const cornerIsWhite = (x, y) => {
+    const i = (y * width + x) * 4;
+    return data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235;
+  };
+  const whiteCorners = [cornerIsWhite(0, 0), cornerIsWhite(width - 1, 0), cornerIsWhite(0, height - 1), cornerIsWhite(width - 1, height - 1)]
+    .filter(Boolean).length;
+  if (whiteCorners >= 3) {
+    for (let i = 0; i < data.length; i += 4) {
+      const minChannel = Math.min(data[i], data[i + 1], data[i + 2]);
+      if (minChannel > 245) data[i + 3] = 0;
+      else if (minChannel > 215) data[i + 3] = Math.round(data[i + 3] * (245 - minChannel) / 30);
+    }
+    ctx.putImageData(imageData, 0, 0);
+  }
+  // Recortar márgenes transparentes, dejando un pequeño aire.
+  let minX = width, minY = height, maxX = -1, maxY = -1;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      if (data[(y * width + x) * 4 + 3] > 12) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return canvas;
+  const pad = 8;
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+  maxX = Math.min(width - 1, maxX + pad); maxY = Math.min(height - 1, maxY + pad);
+  const trimmed = document.createElement('canvas');
+  trimmed.width = maxX - minX + 1;
+  trimmed.height = maxY - minY + 1;
+  trimmed.getContext('2d').drawImage(canvas, minX, minY, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
+  return trimmed;
 }
 
 els.signatureInput.addEventListener('change', async () => {
@@ -288,6 +335,8 @@ async function openPdf(file) {
     state.pageNumber = 1;
     state.placements = [];
     state.selectedPlacementId = null;
+    state.digitalPlacement = null;
+    state.digitalSelected = false;
     els.pdfName.textContent = `${file.name} · ${state.pdfDoc.numPages} página${state.pdfDoc.numPages === 1 ? '' : 's'}`;
     await renderPage();
     updateControls();
@@ -401,9 +450,25 @@ function placementHeightFraction(placement) {
   return placement.width * aspect * (state.viewport.width / state.viewport.height);
 }
 
+function digitalHeightFraction() {
+  if (!state.digitalPlacement || !state.viewport) return 0.09;
+  return state.digitalPlacement.width * (70 / 260) * (state.viewport.width / state.viewport.height);
+}
+
 function renderPlacements() {
   els.overlay.innerHTML = '';
   if (!state.pdfDoc) return;
+  if (state.digitalPlacement && state.digitalPlacement.page === state.pageNumber) {
+    const element = document.createElement('div');
+    element.className = 'placement digital' + (state.digitalSelected ? ' selected' : '');
+    element.style.left = `${state.digitalPlacement.x * 100}%`;
+    element.style.top = `${state.digitalPlacement.y * 100}%`;
+    element.style.width = `${state.digitalPlacement.width * 100}%`;
+    element.style.height = `${digitalHeightFraction() * 100}%`;
+    element.textContent = 'Firma digital · se verá aquí';
+    element.addEventListener('pointerdown', startDragDigital);
+    els.overlay.append(element);
+  }
   for (const placement of state.placements.filter((p) => p.page === state.pageNumber)) {
     const signature = state.signatures.find((s) => s.id === placement.signatureId);
     if (!signature) continue;
@@ -442,6 +507,7 @@ els.overlay.addEventListener('pointerdown', (event) => {
   placement.y = clamp((event.clientY - rect.top) / rect.height - placementHeightFraction(placement) / 2, 0, 1 - placementHeightFraction(placement));
   state.placements.push(placement);
   state.selectedPlacementId = placement.id;
+  state.digitalSelected = false;
   renderPlacements();
   updateControls();
   setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar colocación» cuando esté en su sitio.');
@@ -451,6 +517,7 @@ function startDrag(event, placement) {
   event.preventDefault();
   event.stopPropagation();
   state.selectedPlacementId = placement.id;
+  state.digitalSelected = false;
   renderPlacements();
   updateControls();
   const rect = els.overlay.getBoundingClientRect();
@@ -471,11 +538,64 @@ function startDrag(event, placement) {
   window.addEventListener('pointerup', up);
 }
 
+function startDragDigital(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  state.digitalSelected = true;
+  state.selectedPlacementId = null;
+  renderPlacements();
+  updateControls();
+  const rect = els.overlay.getBoundingClientRect();
+  const startX = event.clientX;
+  const startY = event.clientY;
+  const originalX = state.digitalPlacement.x;
+  const originalY = state.digitalPlacement.y;
+  const move = (moveEvent) => {
+    state.digitalPlacement.x = clamp(originalX + (moveEvent.clientX - startX) / rect.width, 0, 1 - state.digitalPlacement.width);
+    state.digitalPlacement.y = clamp(originalY + (moveEvent.clientY - startY) / rect.height, 0, 1 - digitalHeightFraction());
+    renderPlacements();
+  };
+  const up = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+}
+
+els.placeDigital.addEventListener('click', async () => {
+  if (!state.pdfDoc) {
+    setStatus('Primero abre un PDF. Sin documento, la firma digital de prueba va al final de su única página.');
+    return;
+  }
+  state.pageNumber = state.pdfDoc.numPages;
+  await renderPage();
+  if (!state.digitalPlacement) {
+    state.digitalPlacement = { page: state.pageNumber, x: 0.07, y: 0.86, width: 0.44 };
+    state.digitalPlacement.y = clamp(state.digitalPlacement.y, 0, 1 - digitalHeightFraction());
+  } else {
+    state.digitalPlacement.page = state.pageNumber;
+  }
+  state.digitalSelected = true;
+  state.selectedPlacementId = null;
+  renderPlacements();
+  updateControls();
+  document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+  setStatus('Recuadro de la firma digital en la última página. Arrástralo a su sitio, ajusta su tamaño si hace falta y pulsa «Aceptar». Después firma con certificado.');
+});
+
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
 els.sizeRange.addEventListener('input', () => {
+  if (state.digitalSelected && state.digitalPlacement) {
+    state.digitalPlacement.width = Number(els.sizeRange.value) / 100;
+    state.digitalPlacement.x = clamp(state.digitalPlacement.x, 0, 1 - state.digitalPlacement.width);
+    state.digitalPlacement.y = clamp(state.digitalPlacement.y, 0, 1 - digitalHeightFraction());
+    renderPlacements();
+    return;
+  }
   const placement = selectedPlacement();
   if (!placement) return;
   placement.width = Number(els.sizeRange.value) / 100;
@@ -485,6 +605,13 @@ els.sizeRange.addEventListener('input', () => {
 });
 
 els.acceptPlacement.addEventListener('click', () => {
+  if (state.digitalSelected) {
+    state.digitalSelected = false;
+    renderPlacements();
+    updateControls();
+    setStatus('Sitio de la firma digital aceptado. Cuando firmes con certificado, aparecerá en ese recuadro.');
+    return;
+  }
   if (!selectedPlacement()) return;
   state.selectedPlacementId = null;
   renderPlacements();
@@ -493,12 +620,20 @@ els.acceptPlacement.addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && selectedPlacement() && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+  if (event.key === 'Enter' && (selectedPlacement() || state.digitalSelected) && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
     els.acceptPlacement.click();
   }
 });
 
 els.deletePlacement.addEventListener('click', () => {
+  if (state.digitalSelected && state.digitalPlacement) {
+    state.digitalPlacement = null;
+    state.digitalSelected = false;
+    renderPlacements();
+    updateControls();
+    setStatus('Recuadro de la firma digital quitado. Si firmas con certificado, irá al final de la última página.');
+    return;
+  }
   const placement = selectedPlacement();
   if (!placement) return;
   state.placements = state.placements.filter((p) => p.id !== placement.id);
@@ -528,7 +663,7 @@ function updateControls() {
   const placement = selectedPlacement();
   els.sizeRange.disabled = !placement;
   if (placement) els.sizeRange.value = String(Math.round(placement.width * 100));
-  els.acceptPlacement.disabled = !placement;
+  els.acceptPlacement.disabled = !(placement || digital);
   els.duplicatePlacement.disabled = !placement;
   els.deletePlacement.disabled = !placement;
   els.downloadStamped.disabled = !(state.pdfDoc && state.placements.length);
@@ -646,6 +781,45 @@ function showDownload(bytes, fileName, message) {
   setStatus(message);
 }
 
+async function digitalRectInPdfPoints() {
+  const placement = state.digitalPlacement;
+  const page = await state.pdfDoc.getPage(placement.page);
+  const viewport = page.getViewport({ scale: 1 });
+  const rotation = ((page.rotate % 360) + 360) % 360;
+  const displayedWidth = viewport.width;
+  const displayedHeight = viewport.height;
+  const pageWidth = rotation === 90 || rotation === 270 ? displayedHeight : displayedWidth;
+  const pageHeight = rotation === 90 || rotation === 270 ? displayedWidth : displayedHeight;
+  const drawWidth = placement.width * displayedWidth;
+  const drawHeight = drawWidth * (70 / 260);
+  const displayedX = placement.x * displayedWidth;
+  const displayedTop = placement.y * displayedHeight;
+  let x;
+  let y;
+  if (rotation === 0) {
+    x = displayedX;
+    y = pageHeight - displayedTop - drawHeight;
+  } else if (rotation === 90) {
+    x = displayedTop;
+    y = displayedX;
+  } else if (rotation === 180) {
+    x = pageWidth - displayedX - drawWidth;
+    y = displayedTop;
+  } else {
+    x = pageWidth - displayedTop - drawHeight;
+    y = pageHeight - displayedX - drawWidth;
+  }
+  const rectWidth = rotation === 90 || rotation === 270 ? drawHeight : drawWidth;
+  const rectHeight = rotation === 90 || rotation === 270 ? drawWidth : drawHeight;
+  return {
+    page: placement.page,
+    lowerLeftX: x,
+    lowerLeftY: y,
+    upperRightX: x + rectWidth,
+    upperRightY: y + rectHeight,
+  };
+}
+
 els.signCertificate.addEventListener('click', async () => {
   els.downloadArea.innerHTML = '';
   try {
@@ -663,15 +837,27 @@ els.signCertificate.addEventListener('click', async () => {
       setStatus('Firmando el documento de prueba. Abriendo AutoFirma: elige tu certificado en su ventana…');
     }
 
-    const signaturePage = state.pdfDoc ? state.pdfDoc.numPages : 1;
+    let signaturePage = state.pdfDoc ? state.pdfDoc.numPages : 1;
+    let lowerLeftX = 40;
+    let lowerLeftY = 40;
+    let upperRightX = 300;
+    let upperRightY = 110;
+    if (state.pdfDoc && state.digitalPlacement) {
+      const rect = await digitalRectInPdfPoints();
+      signaturePage = rect.page;
+      lowerLeftX = Math.round(rect.lowerLeftX);
+      lowerLeftY = Math.round(rect.lowerLeftY);
+      upperRightX = Math.round(rect.upperRightX);
+      upperRightY = Math.round(rect.upperRightY);
+    }
     const params = [
       'mode=implicit',
       'signingReason=Firmado con firmar-pdf',
       `signaturePage=${signaturePage}`,
-      'signaturePositionOnPageLowerLeftX=40',
-      'signaturePositionOnPageLowerLeftY=40',
-      'signaturePositionOnPageUpperRightX=300',
-      'signaturePositionOnPageUpperRightY=110',
+      `signaturePositionOnPageLowerLeftX=${lowerLeftX}`,
+      `signaturePositionOnPageLowerLeftY=${lowerLeftY}`,
+      `signaturePositionOnPageUpperRightX=${upperRightX}`,
+      `signaturePositionOnPageUpperRightY=${upperRightY}`,
       'layer2Text=Firmado por $$SUBJECTCN$$ el $$SIGNDATE=dd/MM/yyyy$$',
     ].join('\n');
 

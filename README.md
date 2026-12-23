@@ -18,7 +18,7 @@ También puede servirse la carpeta del proyecto con cualquier servidor web está
 ### Firmar con tampón
 
 1. **Abrir**: elige el PDF que quieres firmar, o arrástralo a la zona del documento.
-2. **Tampón**: añade una imagen PNG o JPG de tu firma escaneada y ponle un nombre. Puedes guardar varias firmas; quedan guardadas solo en ese navegador y ese ordenador.
+2. **Tampón**: añade una imagen PNG o JPG de tu firma escaneada y ponle un nombre; si tiene fondo blanco, la aplicación lo quita y recorta los márgenes. Puedes guardar varias firmas; quedan guardadas solo en ese navegador y ese ordenador.
 3. Haz clic en el documento donde quieras colocar la firma elegida. Puedes arrastrarla, ajustar su tamaño con **Tamaño**, duplicarla o quitarla con **Quitar**.
 4. **Aceptar**: fija la firma en su sitio. También vale pulsar Intro.
 5. **Descargar**: baja el PDF con tus firmas de tampón ya colocadas.
@@ -36,7 +36,7 @@ Para la firma digital necesitas AutoFirma instalado, preferiblemente la versión
 3. Elige tu certificado en la ventana de AutoFirma e introduce tu PIN o contraseña allí, nunca en esta página.
 4. Descarga el PDF firmado.
 
-La firma digital visible **no se ve en la vista previa**: aparecerá al final de la última página del PDF ya firmado. Si has colocado firmas de tampón, se incluirán en el documento antes de sellarlo con el certificado.
+La firma digital **no se ve en la vista previa** hasta que la colocas: por defecto aparecerá al final de la última página del PDF firmado, o donde pongas su recuadro con **Colocar la firma digital** dentro del menú **Certificado**. Si has colocado firmas de tampón, se incluirán en el documento antes de sellarlo con el certificado.
 
 La página no configura servidores intermedios de AutoFirma: la comunicación entre la página y AutoFirma se produce localmente en tu ordenador, y tu certificado y tu clave privada nunca salen de él ni pasan por esta aplicación.
 
@@ -52,9 +52,7 @@ Primera versión, probada en Windows con Chrome y AutoFirma 1.9:
 
 Todavía es una primera versión. Mejoras previstas:
 
-- Elegir la página y el sitio exacto de la firma digital visible, igual que con el tampón.
 - Firma a largo plazo (PAdES-LT): cadena completa de certificados, información de revocación y sello de tiempo dentro del propio PDF.
-- Quitar el fondo blanco de las firmas escaneadas al añadirlas.
 - Decidir la licencia del código propio antes de anunciar una primera versión pública.
 
 ## Principios

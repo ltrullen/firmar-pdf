@@ -274,3 +274,16 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
 
 /* Corrección: la barra no debe recortar los menús desplegables */
 .toolbar { flex-wrap: wrap; overflow: visible; }
+
+.placement.digital {
+  border: 2px dashed #2563eb;
+  background: rgb(37 99 235 / 0.1);
+  color: #1e40af;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.3rem;
+}
+.placement.digital.selected { border-color: #1d4ed8; background: rgb(37 99 235 / 0.18); }
