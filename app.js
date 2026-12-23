@@ -485,7 +485,8 @@ function startDragDigital(event) {
   event.stopPropagation();
   state.digitalSelected = true;
   state.selectedPlacementId = null;
-  renderPlacements();
+  const element = event.currentTarget;
+  element.classList.add('selected');
   updateControls();
   const rect = els.overlay.getBoundingClientRect();
   const startX = event.clientX;
@@ -495,11 +496,14 @@ function startDragDigital(event) {
   const move = (moveEvent) => {
     state.digitalPlacement.x = clamp(originalX + (moveEvent.clientX - startX) / rect.width, 0, 1 - state.digitalPlacement.width);
     state.digitalPlacement.y = clamp(originalY + (moveEvent.clientY - startY) / rect.height, 0, 1 - digitalHeightFraction());
-    renderPlacements();
+    element.style.left = `${state.digitalPlacement.x * 100}%`;
+    element.style.top = `${state.digitalPlacement.y * 100}%`;
   };
   const up = () => {
     window.removeEventListener('pointermove', move);
     window.removeEventListener('pointerup', up);
+    renderPlacements();
+    setStatus('Firma digital en su sitio. Pulsa «Aceptar» o firma directamente con certificado.');
   };
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', up);

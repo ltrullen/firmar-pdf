@@ -342,3 +342,8 @@ details.menu[open] .menu-panel {
 .statusbar { position: sticky; top: 3.35rem; z-index: 40; background: var(--bg, #faf7f2); padding-bottom: 0.45rem; }
 .placement.digital { z-index: 5; cursor: grab; line-height: 1.35; }
 .placement.digital small { font-weight: 600; opacity: 0.8; }
+
+/* El menú de la derecha se despliega hacia dentro, sin salirse */
+.toolbar details.menu:last-of-type .menu-panel { left: auto; right: 0; }
+.placement.digital { pointer-events: auto; }
+.placement.digital span { pointer-events: none; }
