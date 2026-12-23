@@ -1,6 +1,6 @@
 # firmar-pdf
 
-Aplicación web libre y pro bono para firmar archivos PDF:
+Servicio público, gratuito y libre para firmar archivos PDF:
 
 - con varias firmas escaneadas guardadas en el navegador;
 - con firma digital mediante el certificado instalado, usando AutoFirma en España.
