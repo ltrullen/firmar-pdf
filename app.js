@@ -663,10 +663,11 @@ els.signCertificate.addEventListener('click', async () => {
       setStatus('Firmando el documento de prueba. Abriendo AutoFirma: elige tu certificado en su ventana…');
     }
 
+    const signaturePage = state.pdfDoc ? state.pdfDoc.numPages : 1;
     const params = [
       'mode=implicit',
       'signingReason=Firmado con firmar-pdf',
-      'signaturePage=1',
+      `signaturePage=${signaturePage}`,
       'signaturePositionOnPageLowerLeftX=40',
       'signaturePositionOnPageLowerLeftY=40',
       'signaturePositionOnPageUpperRightX=300',
