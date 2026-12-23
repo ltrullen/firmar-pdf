@@ -271,3 +271,6 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
 .statusbar { padding-top: 0.45rem; }
 .statusbar .status { font-size: 0.95rem; }
 #downloadArea a { padding: 0.45rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
+
+/* Corrección: la barra no debe recortar los menús desplegables */
+.toolbar { flex-wrap: wrap; overflow: visible; }
