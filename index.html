@@ -16,56 +16,60 @@
     <p class="privacy">🔒 Todo ocurre en tu ordenador</p>
   </header>
 
-  <main class="layout">
-    <aside class="panel" aria-label="Herramientas">
-      <section>
-        <h2>1. Abre el PDF</h2>
-        <label class="button primary" for="pdfInput">Elegir un PDF</label>
-        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
-        <p id="pdfName" class="muted">Todavía no has abierto ningún documento. También puedes arrastrarlo a la página.</p>
-      </section>
+  <nav class="toolbar" aria-label="Herramientas">
+    <label class="button primary" for="pdfInput" data-help="Abre el PDF que quieres firmar. También puedes arrastrarlo a la zona del documento.">📄 Abrir PDF</label>
+    <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
 
-      <section>
-        <h2>2. Tus firmas de tampón</h2>
+    <div class="menu">
+      <button class="button menu-button" type="button" data-help="Tus firmas escaneadas guardadas en este navegador. Puedes guardar varias, como Adobe no deja.">✍️ Firmas de tampón ▾</button>
+      <div class="menu-panel">
         <p class="muted">Guarda varias firmas escaneadas. Quedan en este navegador, en tu ordenador; no se suben a ningún sitio.</p>
         <label class="button" for="signatureInput">Añadir una firma</label>
         <input id="signatureInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
         <div id="signatureList" class="signature-list"></div>
         <p id="noSignatures" class="muted">Aún no tienes firmas guardadas. Añade una imagen PNG o JPG de tu firma escaneada; si tiene fondo transparente, mejor.</p>
         <div class="row">
-          <button id="exportSignatures" class="button small" type="button">Exportar copia</button>
-          <label class="button small" for="importInput">Importar copia</label>
+          <button id="exportSignatures" class="button small" type="button" data-help="Descarga una copia de tus firmas guardadas para llevarlas a otro ordenador o navegador.">Exportar copia</button>
+          <label class="button small" for="importInput" data-help="Recupera tus firmas desde una copia exportada antes.">Importar copia</label>
           <input id="importInput" type="file" accept="application/json,.json" hidden>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section>
-        <h2>3. Coloca y guarda</h2>
+    <div class="menu">
+      <button class="button menu-button" type="button" data-help="Elige una firma de tampón y haz clic en el documento para colocarla. Aquí ajustas su tamaño y aceptas la colocación.">📌 Colocar y guardar ▾</button>
+      <div class="menu-panel">
         <p class="muted">Elige una firma y haz clic en el documento donde quieras ponerla. Después puedes arrastrarla y cambiar su tamaño.</p>
         <label class="slider-label" for="sizeRange">Tamaño de la firma colocada</label>
         <input id="sizeRange" type="range" min="8" max="60" value="28" disabled>
-        <button id="acceptPlacement" class="button primary wide" type="button" disabled>Aceptar colocación</button>
+        <button id="acceptPlacement" class="button primary wide" type="button" disabled data-help="Fija la firma en su sitio. También vale pulsar Intro.">Aceptar colocación</button>
         <div class="row">
           <button id="duplicatePlacement" class="button small" type="button" disabled>Duplicar</button>
           <button id="deletePlacement" class="button small danger" type="button" disabled>Quitar del documento</button>
         </div>
-        <button id="downloadStamped" class="button primary wide" type="button" disabled>Descargar PDF con tampón</button>
-      </section>
+        <button id="downloadStamped" class="button primary wide" type="button" disabled data-help="Descarga el PDF con tus firmas de tampón ya colocadas.">Descargar PDF con tampón</button>
+      </div>
+    </div>
 
-      <section>
-        <h2>O firma con certificado</h2>
+    <div class="menu">
+      <button class="button primary menu-button" type="button" data-help="La firma digital oficial con tu certificado instalado, mediante AutoFirma.">🔏 Firmar con certificado ▾</button>
+      <div class="menu-panel">
         <p class="muted">La firma digital oficial, con tu certificado instalado, mediante AutoFirma. La elección del certificado y el PIN ocurren en AutoFirma, nunca en esta página.</p>
+        <p class="notice">⚠️ La firma digital <strong>no se ve en la vista previa</strong>: aparecerá al final de la última página del PDF ya firmado que descargues.</p>
         <button id="signCertificate" class="button primary wide" type="button">Firmar con certificado</button>
         <p class="muted small">Si no has abierto ningún PDF, se firmará el documento de prueba incluido. Si has colocado firmas de tampón, se incluirán antes de sellar con el certificado.</p>
-      </section>
+      </div>
+    </div>
 
-      <section aria-live="polite">
-        <h2>Estado</h2>
-        <p id="status" class="status">Listo. Abre un PDF o añade tu primera firma de tampón.</p>
-        <div id="downloadArea"></div>
-      </section>
-    </aside>
+    <span id="pdfName" class="pdf-name">Sin documento abierto</span>
+  </nav>
 
+  <section class="statusbar" aria-live="polite">
+    <p id="status" class="status">Listo. Abre un PDF o añade tu primera firma de tampón.</p>
+    <div id="downloadArea"></div>
+  </section>
+
+  <main class="layout">
     <section class="viewer" aria-label="Documento">
       <div class="viewer-toolbar">
         <button id="prevPage" class="button small" type="button" disabled>← Anterior</button>
@@ -76,7 +80,7 @@
         <div id="emptyState" class="empty-state">
           <p class="empty-icon">✍️</p>
           <p><strong>Tu documento aparecerá aquí.</strong></p>
-          <p>Abre un PDF con el botón de la izquierda o arrástralo hasta aquí.</p>
+          <p>Abre un PDF con el botón de arriba o arrástralo hasta aquí.</p>
         </div>
         <canvas id="pdfCanvas" hidden></canvas>
         <div id="overlay" class="overlay" hidden></div>
@@ -85,7 +89,7 @@
   </main>
 
   <footer>
-    <p>firmar-pdf es un proyecto libre y pro bono. La firma de tampón es una imagen colocada en el documento; la firma con certificado es la firma electrónica oficial. Si Adobe muestra un aviso amarillo con una firma válida, actualiza sus listas de confianza europeas en Preferencias → Administrador de confianza.</p>
+    <p>firmar-pdf es un proyecto libre y pro bono. La firma de tampón es una imagen colocada en el documento; la firma con certificado es la firma electrónica oficial y no se ve en la vista previa, sino al final de la última página del PDF firmado. Si Adobe muestra un aviso amarillo con una firma válida, actualiza sus listas de confianza europeas en Preferencias → Administrador de confianza.</p>
   </footer>
 
   <script src="vendor/pdf-lib.min.js"></script>

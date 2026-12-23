@@ -444,6 +444,7 @@ els.overlay.addEventListener('pointerdown', (event) => {
   state.selectedPlacementId = placement.id;
   renderPlacements();
   updateControls();
+  els.acceptPlacement.closest('.menu')?.classList.add('open');
   setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar colocación» cuando esté en su sitio.');
 });
 
@@ -655,8 +656,8 @@ els.signCertificate.addEventListener('click', async () => {
       bytes = state.placements.length ? await buildStampedPdfBytes() : state.pdfBytes;
       fileName = outputName('firmado-con-certificado');
       setStatus(state.placements.length
-        ? 'He incluido tus firmas de tampón. Abriendo AutoFirma: elige tu certificado en su ventana…'
-        : 'Abriendo AutoFirma: elige tu certificado en su ventana…');
+        ? 'He incluido tus firmas de tampón. Abriendo AutoFirma: elige tu certificado en su ventana. Recuerda: la firma digital no se ve en la vista previa; aparecerá al final de la última página del PDF firmado…'
+        : 'Abriendo AutoFirma: elige tu certificado en su ventana. Recuerda: la firma digital no se ve en la vista previa; aparecerá al final de la última página del PDF firmado…');
     } else {
       bytes = dataUrlToBytes(`data:application/pdf;base64,${TEST_PDF_B64}`);
       fileName = 'documento-de-prueba-firmado.pdf';
@@ -699,3 +700,19 @@ els.signCertificate.addEventListener('click', async () => {
 
 loadSignatures();
 updateControls();
+
+
+// Menús de la barra superior: se abren al pasar el ratón y también con clic (pantallas táctiles).
+for (const menu of document.querySelectorAll('.menu')) {
+  const button = menu.querySelector('.menu-button');
+  button.addEventListener('click', () => {
+    const wasOpen = menu.classList.contains('open');
+    document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+    if (!wasOpen) menu.classList.add('open');
+  });
+}
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.menu')) {
+    document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+  }
+});
