@@ -191,7 +191,7 @@ function imageFileToPngDataUrl(file) {
         canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const cleaned = removeWhiteBackgroundAndTrim(canvas);
+        const cleaned = canvas;
         URL.revokeObjectURL(url);
         resolve({
           dataUrl: cleaned.toDataURL('image/png'),
@@ -209,48 +209,6 @@ function imageFileToPngDataUrl(file) {
     };
     img.src = url;
   });
-}
-
-function removeWhiteBackgroundAndTrim(canvas) {
-  const ctx = canvas.getContext('2d');
-  const { width, height } = canvas;
-  const imageData = ctx.getImageData(0, 0, width, height);
-  const data = imageData.data;
-  const cornerIsWhite = (x, y) => {
-    const i = (y * width + x) * 4;
-    return data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235;
-  };
-  const whiteCorners = [cornerIsWhite(0, 0), cornerIsWhite(width - 1, 0), cornerIsWhite(0, height - 1), cornerIsWhite(width - 1, height - 1)]
-    .filter(Boolean).length;
-  if (whiteCorners >= 3) {
-    for (let i = 0; i < data.length; i += 4) {
-      const minChannel = Math.min(data[i], data[i + 1], data[i + 2]);
-      if (minChannel > 245) data[i + 3] = 0;
-      else if (minChannel > 215) data[i + 3] = Math.round(data[i + 3] * (245 - minChannel) / 30);
-    }
-    ctx.putImageData(imageData, 0, 0);
-  }
-  // Recortar márgenes transparentes, dejando un pequeño aire.
-  let minX = width, minY = height, maxX = -1, maxY = -1;
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      if (data[(y * width + x) * 4 + 3] > 12) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
-    }
-  }
-  if (maxX < 0) return canvas;
-  const pad = 8;
-  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
-  maxX = Math.min(width - 1, maxX + pad); maxY = Math.min(height - 1, maxY + pad);
-  const trimmed = document.createElement('canvas');
-  trimmed.width = maxX - minX + 1;
-  trimmed.height = maxY - minY + 1;
-  trimmed.getContext('2d').drawImage(canvas, minX, minY, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
-  return trimmed;
 }
 
 els.signatureInput.addEventListener('change', async () => {
@@ -277,7 +235,7 @@ els.signatureInput.addEventListener('change', async () => {
     setStatus(`Firma «${signature.name}» guardada en este navegador. ${state.pdfDoc ? 'Haz clic en el documento para colocarla.' : 'Ahora abre un PDF.'}`);
   } catch (error) {
     console.error(error);
-    setStatus('No he podido añadir esa imagen. Prueba con un PNG o JPG de tu firma escaneada.');
+    setStatus('No he podido añadir esa imagen. Se recomienda un PNG con fondo transparente de tu firma escaneada.');
   }
 });
 
@@ -352,24 +310,6 @@ async function openPdf(file) {
 els.pdfInput.addEventListener('change', () => {
   openPdf(els.pdfInput.files[0]);
   els.pdfInput.value = '';
-});
-
-for (const eventName of ['dragenter', 'dragover']) {
-  els.pageWrap.addEventListener(eventName, (event) => {
-    event.preventDefault();
-    els.pageWrap.classList.add('dragging');
-  });
-}
-for (const eventName of ['dragleave', 'drop']) {
-  els.pageWrap.addEventListener(eventName, (event) => {
-    event.preventDefault();
-    els.pageWrap.classList.remove('dragging');
-  });
-}
-els.pageWrap.addEventListener('drop', (event) => {
-  const file = [...event.dataTransfer.files].find((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
-  if (file) openPdf(file);
-  else setStatus('Eso no parece un PDF. Arrastra un fichero PDF.');
 });
 
 async function renderPage() {

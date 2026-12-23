@@ -17,8 +17,8 @@ También puede servirse la carpeta del proyecto con cualquier servidor web está
 
 ### Firmar con tampón
 
-1. **Abrir**: elige el PDF que quieres firmar, o arrástralo a la zona del documento.
-2. **Tampón**: añade una imagen PNG o JPG de tu firma escaneada y ponle un nombre; si tiene fondo blanco, la aplicación lo quita y recorta los márgenes. Puedes guardar varias firmas; quedan guardadas solo en ese navegador y ese ordenador.
+1. **Abrir**: elige el PDF que quieres firmar.
+2. **Tampón**: añade una imagen de tu firma escaneada y ponle un nombre. Se recomienda PNG con fondo transparente, para que no tape el texto del documento. Puedes guardar varias firmas; quedan guardadas solo en ese navegador y ese ordenador.
 3. Haz clic en el documento donde quieras colocar la firma elegida. Puedes arrastrarla, ajustar su tamaño con **Tamaño**, duplicarla o quitarla con **Quitar**.
 4. **Aceptar**: fija la firma en su sitio. También vale pulsar Intro.
 5. **Descargar**: baja el PDF con tus firmas de tampón ya colocadas.

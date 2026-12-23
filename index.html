@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>firmar-pdf — Firmar un PDF sin líos</title>
   <meta name="description" content="Editor libre y gratuito para firmar PDFs con firmas de tampón guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
-  <link rel="stylesheet" href="styles.css?v=20261223-6">
+  <link rel="stylesheet" href="styles.css?v=20261223-7">
 </head>
 <body>
   <nav class="toolbar" aria-label="Herramientas">
     <span class="brand" data-help="firmar-pdf: gratis, libre y sin subir tus documentos a ningún servidor. Todo ocurre en tu ordenador.">firmar-pdf</span>
 
-    <label class="button primary" for="pdfInput" data-help="1. Abre el PDF que quieres firmar. También puedes arrastrarlo a la zona del documento.">📄 Abrir</label>
+    <label class="button primary" for="pdfInput" data-help="1. Abre el PDF que quieres firmar. ">📄 Abrir</label>
     <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
 
     <details class="menu">
@@ -21,7 +21,7 @@
         <label class="button" for="signatureInput">Añadir una firma</label>
         <input id="signatureInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
         <div id="signatureList" class="signature-list"></div>
-        <p id="noSignatures" class="muted">Aún no tienes firmas guardadas. Añade una imagen PNG o JPG de tu firma escaneada; si tiene fondo transparente, mejor.</p>
+        <p id="noSignatures" class="muted">Aún no tienes firmas guardadas. Se recomienda una imagen PNG con fondo transparente de tu firma escaneada.</p>
         <div class="row">
           <button id="exportSignatures" class="button small" type="button" data-help="Descarga una copia de tus firmas guardadas para llevarlas a otro ordenador o navegador.">Exportar copia</button>
           <label class="button small" for="importInput" data-help="Recupera tus firmas desde una copia exportada antes.">Importar copia</label>
@@ -75,7 +75,7 @@
         <div id="emptyState" class="empty-state">
           <p class="empty-icon">✍️</p>
           <p><strong>Tu documento aparecerá aquí.</strong></p>
-          <p>Abre un PDF con el botón de arriba o arrástralo hasta aquí.</p>
+          <p>Abre un PDF con el botón de arriba.</p>
         </div>
         <canvas id="pdfCanvas" hidden></canvas>
         <div id="overlay" class="overlay" hidden></div>
@@ -89,6 +89,6 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/autoscript.js"></script>
-  <script type="module" src="app.js?v=20261223-6"></script>
+  <script type="module" src="app.js?v=20261223-7"></script>
 </body>
 </html>
