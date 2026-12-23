@@ -893,7 +893,13 @@ for (const menu of document.querySelectorAll('.menu')) {
   button.addEventListener('click', () => {
     const wasOpen = menu.classList.contains('open');
     document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
-    if (!wasOpen) menu.classList.add('open');
+    if (!wasOpen) {
+      menu.classList.add('open');
+      const panel = menu.querySelector('.menu-panel');
+      const rect = button.getBoundingClientRect();
+      panel.style.top = `${rect.bottom + 8}px`;
+      panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - panel.offsetWidth - 8))}px`;
+    }
   });
 }
 document.addEventListener('click', (event) => {
