@@ -3,171 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>firmar-pdf — Prueba con AutoFirma</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { margin: 0; background: #f4f6f8; color: #17202a; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; }
-    .lead { font-size: 1.08rem; line-height: 1.55; }
-    .card { background: white; border: 1px solid #d9e0e7; border-radius: 16px; padding: 22px; margin: 22px 0; box-shadow: 0 8px 28px rgb(0 0 0 / 6%); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    button, .file-button { appearance: none; border: 0; border-radius: 10px; padding: 13px 18px; font: inherit; font-weight: 650; cursor: pointer; }
-    button.primary { background: #075e45; color: white; }
-    button.secondary, .file-button { background: #e8eef3; color: #17202a; }
-    button:disabled { opacity: .55; cursor: wait; }
-    input[type="file"] { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
-    #status { white-space: pre-wrap; background: #101820; color: #e9f2ec; border-radius: 12px; padding: 16px; min-height: 92px; line-height: 1.5; overflow-wrap: anywhere; }
-    .note { color: #465663; line-height: 1.55; }
-    a.download { display: none; margin-top: 16px; font-weight: 700; color: #075e45; }
-  </style>
+  <title>firmar-pdf — Firmar un PDF sin líos</title>
+  <meta name="description" content="Editor libre y gratuito para firmar PDFs con firmas de tampón guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <h1>firmar-pdf</h1>
-  <p class="lead"><strong>Primera prueba:</strong> firmar un PDF con tu certificado usando AutoFirma, sin subir el documento a ningún servidor.</p>
-
-  <section class="card">
-    <h2>Qué va a pasar</h2>
-    <ol>
-      <li>Eliges el documento de prueba o un PDF tuyo.</li>
-      <li>El navegador te pedirá permiso para abrir AutoFirma. Acéptalo.</li>
-      <li>AutoFirma te pedirá que elijas tu certificado. Esa elección y cualquier PIN ocurren en AutoFirma, nunca en esta página.</li>
-      <li>Si todo va bien, podrás descargar el PDF ya firmado.</li>
-    </ol>
-    <p class="note">Esta prueba no configura ningún servidor intermedio. La página y AutoFirma deben comunicarse localmente en tu ordenador. Necesitas AutoFirma instalado; se recomienda la versión 1.9 o posterior.</p>
-
-    <div class="actions">
-      <button id="sign-test" class="primary" type="button">Firmar el documento de prueba</button>
-      <label class="file-button" for="pdf-file">Elegir un PDF mío</label>
-      <input id="pdf-file" type="file" accept="application/pdf,.pdf">
+  <header class="topbar">
+    <div>
+      <h1>firmar-pdf</h1>
+      <p>Firmar un PDF sin líos. Gratis, libre y sin subir tus documentos a ningún servidor.</p>
     </div>
+    <p class="privacy">🔒 Todo ocurre en tu ordenador</p>
+  </header>
 
-    <a id="download" class="download" download="documento-firmado.pdf">Descargar el PDF firmado</a>
-  </section>
+  <main class="layout">
+    <aside class="panel" aria-label="Herramientas">
+      <section>
+        <h2>1. Abre el PDF</h2>
+        <label class="button primary" for="pdfInput">Elegir un PDF</label>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+        <p id="pdfName" class="muted">Todavía no has abierto ningún documento. También puedes arrastrarlo a la página.</p>
+      </section>
 
-  <h2>Registro de la prueba</h2>
-  <div id="status" role="status" aria-live="polite">Listo. Todavía no se ha firmado nada.</div>
+      <section>
+        <h2>2. Tus firmas de tampón</h2>
+        <p class="muted">Guarda varias firmas escaneadas. Quedan en este navegador, en tu ordenador; no se suben a ningún sitio.</p>
+        <label class="button" for="signatureInput">Añadir una firma</label>
+        <input id="signatureInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div id="signatureList" class="signature-list"></div>
+        <p id="noSignatures" class="muted">Aún no tienes firmas guardadas. Añade una imagen PNG o JPG de tu firma escaneada; si tiene fondo transparente, mejor.</p>
+        <div class="row">
+          <button id="exportSignatures" class="button small" type="button">Exportar copia</button>
+          <label class="button small" for="importInput">Importar copia</label>
+          <input id="importInput" type="file" accept="application/json,.json" hidden>
+        </div>
+      </section>
 
-  <p class="note">Proyecto libre y pro bono. Esta es una prueba técnica, no una aplicación terminada ni una garantía legal.</p>
-</main>
+      <section>
+        <h2>3. Coloca y guarda</h2>
+        <p class="muted">Elige una firma y haz clic en el documento donde quieras ponerla. Después puedes arrastrarla y cambiar su tamaño.</p>
+        <label class="slider-label" for="sizeRange">Tamaño de la firma colocada</label>
+        <input id="sizeRange" type="range" min="8" max="60" value="28" disabled>
+        <div class="row">
+          <button id="duplicatePlacement" class="button small" type="button" disabled>Duplicar</button>
+          <button id="deletePlacement" class="button small danger" type="button" disabled>Quitar del documento</button>
+        </div>
+        <button id="downloadStamped" class="button primary wide" type="button" disabled>Descargar PDF con tampón</button>
+      </section>
 
-<script src="vendor/autoscript.js"></script>
-<script>
-  const statusBox = document.querySelector('#status');
-  const downloadLink = document.querySelector('#download');
-  const signTestButton = document.querySelector('#sign-test');
-  const fileInput = document.querySelector('#pdf-file');
-  let downloadUrl = null;
+      <section>
+        <h2>O firma con certificado</h2>
+        <p class="muted">La firma digital oficial, con tu certificado instalado, mediante AutoFirma. La elección del certificado y el PIN ocurren en AutoFirma, nunca en esta página.</p>
+        <button id="signCertificate" class="button primary wide" type="button">Firmar con certificado</button>
+        <p class="muted small">Si no has abierto ningún PDF, se firmará el documento de prueba incluido. Si has colocado firmas de tampón, se incluirán antes de sellar con el certificado.</p>
+      </section>
 
-  function log(message) {
-    const time = new Date().toLocaleTimeString('es-ES');
-    statusBox.textContent += `\n[${time}] ${message}`;
-  }
+      <section aria-live="polite">
+        <h2>Estado</h2>
+        <p id="status" class="status">Listo. Abre un PDF o añade tu primera firma de tampón.</p>
+        <div id="downloadArea"></div>
+      </section>
+    </aside>
 
-  function setBusy(busy) {
-    signTestButton.disabled = busy;
-    fileInput.disabled = busy;
-  }
+    <section class="viewer" aria-label="Documento">
+      <div class="viewer-toolbar">
+        <button id="prevPage" class="button small" type="button" disabled>← Anterior</button>
+        <span id="pageInfo">Sin documento</span>
+        <button id="nextPage" class="button small" type="button" disabled>Siguiente →</button>
+      </div>
+      <div id="pageWrap" class="page-wrap">
+        <div id="emptyState" class="empty-state">
+          <p class="empty-icon">✍️</p>
+          <p><strong>Tu documento aparecerá aquí.</strong></p>
+          <p>Abre un PDF con el botón de la izquierda o arrástralo hasta aquí.</p>
+        </div>
+        <canvas id="pdfCanvas" hidden></canvas>
+        <div id="overlay" class="overlay" hidden></div>
+      </div>
+    </section>
+  </main>
 
-  function bytesToBase64(bytes) {
-    let binary = '';
-    const chunkSize = 32768;
-    for (let offset = 0; offset < bytes.length; offset += chunkSize) {
-      binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
-    }
-    return btoa(binary);
-  }
+  <footer>
+    <p>firmar-pdf es un proyecto libre y pro bono. La firma de tampón es una imagen colocada en el documento; la firma con certificado es la firma electrónica oficial. Si Adobe muestra un aviso amarillo con una firma válida, actualiza sus listas de confianza europeas en Preferencias → Administrador de confianza.</p>
+  </footer>
 
-  function base64ToBytes(base64) {
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let index = 0; index < binary.length; index += 1) {
-      bytes[index] = binary.charCodeAt(index);
-    }
-    return bytes;
-  }
-
-  async function signPdf(bytes, outputName) {
-    if (!window.AutoScript || typeof window.AutoScript.sign !== 'function') {
-      throw new Error('AutoScript no se ha cargado. Recarga la página y vuelve a intentarlo.');
-    }
-
-    downloadLink.style.display = 'none';
-    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-
-    log('Preparando el PDF…');
-    const pdfBase64 = bytesToBase64(bytes);
-    const parameters = [
-      'mode=implicit',
-      'signingReason=Prueba de firmar-pdf',
-      'signaturePage=1',
-      'signaturePositionOnPageLowerLeftX=40',
-      'signaturePositionOnPageLowerLeftY=40',
-      'signaturePositionOnPageUpperRightX=300',
-      'signaturePositionOnPageUpperRightY=110',
-      'layer2Text=Firmado por $$SUBJECTCN$$ el $$SIGNDATE=dd/MM/yyyy$$'
-    ].join('\n');
-
-    if (typeof window.AutoScript.setAppName === 'function') {
-      window.AutoScript.setAppName('firmar-pdf');
-    }
-    if (typeof window.AutoScript.cargarAppAfirma === 'function') {
-      window.AutoScript.cargarAppAfirma();
-    }
-
-    log('Abriendo AutoFirma. Elige tu certificado en su ventana…');
-
-    const signedBase64 = await new Promise((resolve, reject) => {
-      window.AutoScript.sign(
-        pdfBase64,
-        'SHA256withRSA',
-        'PAdES',
-        parameters,
-        (signature) => resolve(signature),
-        (errorType, errorMessage) => reject(new Error(`${errorType}: ${errorMessage}`))
-      );
-    });
-
-    const signedBytes = base64ToBytes(signedBase64);
-    const blob = new Blob([signedBytes], { type: 'application/pdf' });
-    downloadUrl = URL.createObjectURL(blob);
-    downloadLink.href = downloadUrl;
-    downloadLink.download = outputName;
-    downloadLink.style.display = 'inline-block';
-    log(`¡Firmado! El PDF devuelto ocupa ${signedBytes.length.toLocaleString('es-ES')} bytes. Descárgalo y comprueba la firma en tu lector de PDF.`);
-  }
-
-  async function run(task) {
-    setBusy(true);
-    try {
-      await task();
-    } catch (error) {
-      log(`No se pudo completar la firma: ${error.message || error}`);
-      log('Copia este registro y pégalo en el chat para diagnosticarlo. No incluyas tu certificado ni ningún PIN.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const testPdfBase64 = 'JVBERi0xLjcKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggODIgPj4Kc3RyZWFtCkJUIC9GMSAxNiBUZiA3MiA3NjAgVGQgKERvY3VtZW50byBkZSBwcnVlYmEgZGUgZmlybWFyLXBkZi4gU2luIHZhbG9yIGxlZ2FsLikgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDMxMSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQ0MwolJUVPRgo=';
-
-  signTestButton.addEventListener('click', () => run(async () => {
-    log('Usando el documento de prueba incluido en esta página…');
-    await signPdf(base64ToBytes(testPdfBase64), 'documento-de-prueba-firmado.pdf');
-  }));
-
-  fileInput.addEventListener('change', () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    run(async () => {
-      log(`Leyendo «${file.name}» en tu navegador…`);
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const outputName = file.name.replace(/\.pdf$/i, '') + '-firmado.pdf';
-      await signPdf(bytes, outputName);
-    });
-    fileInput.value = '';
-  });
-</script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/autoscript.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

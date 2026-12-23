@@ -9,7 +9,9 @@ Sin cuentas, sin suscripciones y sin subir los documentos a un servidor.
 
 ## Estado
 
-Proyecto en su primera prueba técnica.
+Primera versión del editor, todavía en pruebas.
+
+Ya permite abrir un PDF, guardar varias firmas de tampón en el navegador, colocarlas en cualquier página, ajustar su tamaño, descargar el PDF con tampón y firmar con certificado mediante AutoFirma. Las firmas de tampón se pueden exportar e importar como copia de seguridad.
 
 La primera prueba ya ha funcionado en Windows con Chrome y AutoFirma 1.9: la página entregó un PDF a AutoFirma, AutoFirma lo firmó con el certificado de la persona usuaria en formato PAdES y el PDF firmado volvió a la página para descargarlo. Adobe detectó la firma y confirmó que el documento no había sido modificado después de firmar; la identidad aparecía como desconocida porque Adobe no confiaba en la cadena del certificado en su propia lista, y la hora procedía del reloj del equipo, sin sello de tiempo. La validación posterior en VALIDe, el servicio oficial de la Administración española, fue correcta.
 
@@ -19,9 +21,9 @@ Queda un problema práctico importante: la mayoría de destinatarios abrirá el 
 
 ## Probarla
 
-Necesitas AutoFirma instalado, preferiblemente la versión 1.9 o posterior.
+Para firmar con certificado necesitas AutoFirma instalado, preferiblemente la versión 1.9 o posterior. Para las firmas de tampón no hace falta.
 
-Cuando GitHub Pages esté activado para la rama `main`, la prueba estará en:
+La aplicación está publicada en GitHub Pages:
 
 <https://ltrullen.github.io/firmar-pdf/>
 
