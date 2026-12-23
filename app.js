@@ -723,7 +723,7 @@ function showDownload(bytes, fileName, message) {
   link.className = 'button primary';
   link.href = url;
   link.download = fileName;
-  link.textContent = '⬇ Descargar resultado';
+  link.textContent = '⬇ Descargar firmado';
   link.title = fileName;
   els.downloadArea.append(link);
   setStatus(message);
@@ -770,7 +770,7 @@ async function digitalRectInPdfPoints() {
 
 els.signCertificate.addEventListener('click', async () => {
   document.querySelectorAll('details.menu').forEach((m) => { m.open = false; });
-  els.downloadArea.innerHTML = '<span class="button primary dimmed" aria-disabled="true">⬇ Descargar resultado</span>';
+  els.downloadArea.innerHTML = '<span class="button primary dimmed" aria-disabled="true">⬇ Descargar firmado</span>';
   try {
     let bytes;
     let fileName;
