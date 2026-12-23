@@ -9,6 +9,8 @@ Versión 1.1, publicada el 23 de diciembre de 2026.
 
 Sin cuentas, sin suscripciones y sin subir los documentos a un servidor. Todo ocurre en el ordenador de la persona usuaria.
 
+Si te ha ahorrado un lío y quieres agradecerlo, puedes [invitarme a un café](https://ko-fi.com/ltrullen). La aplicación seguirá siendo gratuita y libre siempre.
+
 ## Usarla
 
 La aplicación está publicada en:
