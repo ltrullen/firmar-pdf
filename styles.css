@@ -239,3 +239,26 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
 @media (hover: none) {
   [data-help]:hover::after { display: none; }
 }
+
+/* Una sola barra: marca + botones en orden de flujo */
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-right: 0.4rem;
+  cursor: default;
+}
+.menu-panel.narrow { width: min(280px, 90vw); }
+.statusbar { padding-top: 0.55rem; }
+.statusbar .status { padding: 0.45rem 0.75rem; }
+.layout { padding-top: 0.55rem; }
+.viewer { min-height: 0; }
+
+/* Ayuda clarita y semitransparente */
+[data-help]:hover::after {
+  background: rgb(255 251 235 / 0.92);
+  color: #44403c;
+  border: 1px solid rgb(217 199 160 / 0.9);
+  box-shadow: 0 8px 22px rgb(60 45 20 / 0.16);
+  backdrop-filter: blur(3px);
+}
