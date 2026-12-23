@@ -42,12 +42,10 @@
         <p class="muted">Elige una firma y haz clic en el documento donde quieras ponerla. Después puedes arrastrarla y cambiar su tamaño.</p>
         <label class="slider-label" for="sizeRange">Tamaño de la firma colocada</label>
         <input id="sizeRange" type="range" min="8" max="60" value="28" disabled>
-        <button id="acceptPlacement" class="button primary wide" type="button" disabled data-help="Fija la firma en su sitio. También vale pulsar Intro.">Aceptar colocación</button>
         <div class="row">
           <button id="duplicatePlacement" class="button small" type="button" disabled>Duplicar</button>
           <button id="deletePlacement" class="button small danger" type="button" disabled>Quitar del documento</button>
         </div>
-        <button id="downloadStamped" class="button primary wide" type="button" disabled data-help="Descarga el PDF con tus firmas de tampón ya colocadas.">Descargar PDF con tampón</button>
       </div>
     </div>
 
@@ -61,6 +59,8 @@
       </div>
     </div>
 
+    <button id="acceptPlacement" class="button" type="button" disabled data-help="Fija la firma de tampón en su sitio. También vale pulsar Intro.">✓ Aceptar colocación</button>
+    <button id="downloadStamped" class="button primary" type="button" disabled data-help="Descarga el PDF con tus firmas de tampón ya colocadas. Se activa cuando colocas una firma.">⬇ Descargar PDF firmado</button>
     <span id="pdfName" class="pdf-name">Sin documento abierto</span>
   </nav>
 

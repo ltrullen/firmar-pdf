@@ -195,8 +195,6 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
   padding: 1rem;
   z-index: 60;
 }
-.menu:hover .menu-panel,
-.menu:focus-within .menu-panel,
 .menu.open .menu-panel { display: block; }
 .pdf-name { color: var(--muted); font-weight: 650; margin-left: auto; }
 .statusbar {

@@ -444,7 +444,6 @@ els.overlay.addEventListener('pointerdown', (event) => {
   state.selectedPlacementId = placement.id;
   renderPlacements();
   updateControls();
-  els.acceptPlacement.closest('.menu')?.classList.add('open');
   setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar colocación» cuando esté en su sitio.');
 });
 
