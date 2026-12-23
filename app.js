@@ -433,7 +433,7 @@ els.overlay.addEventListener('pointerdown', (event) => {
   if (event.target !== els.overlay) return;
   const signature = selectedSignature();
   if (!signature) {
-    setStatus('Primero añade o elige una de tus firmas.');
+    setStatus('Para estampar tu firma, elígela primero en «Mi firma» y luego haz clic donde va.');
     return;
   }
   const rect = els.overlay.getBoundingClientRect();
@@ -450,9 +450,11 @@ els.overlay.addEventListener('pointerdown', (event) => {
   state.placements.push(placement);
   state.selectedPlacementId = placement.id;
   state.digitalSelected = false;
+  state.selectedSignatureId = null; // un clic, una firma: no estampar al clicar de nuevo
+  renderSignatureList();
   renderPlacements();
   updateControls();
-  setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar colocación» cuando esté en su sitio.');
+  setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar». Para poner otra, elige de nuevo tu firma en «Mi firma».');
 });
 
 function startDrag(event, placement) {
