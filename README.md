@@ -2,8 +2,10 @@
 
 Servicio público, gratuito y libre para firmar archivos PDF:
 
-- con varias tus firmas guardadas en el navegador;
+- con varias firmas tuyas guardadas en el navegador;
 - con firma digital mediante el certificado instalado, usando AutoFirma en España.
+
+Versión 1.0, publicada el 23 de diciembre de 2026.
 
 Sin cuentas, sin suscripciones y sin subir los documentos a un servidor. Todo ocurre en el ordenador de la persona usuaria.
 
