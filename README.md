@@ -11,7 +11,7 @@ Sin cuentas, sin suscripciones y sin subir los documentos a un servidor.
 
 Proyecto en su primera prueba técnica.
 
-La prueba actual comprueba una sola cosa: que una página web puede entregar un PDF a AutoFirma en el ordenador de la persona usuaria, que AutoFirma lo firme con su certificado en formato PAdES y que el PDF firmado vuelva a la página para descargarlo.
+La primera prueba ya ha funcionado en Windows con Chrome y AutoFirma 1.9: la página entregó un PDF a AutoFirma, AutoFirma lo firmó con el certificado de la persona usuaria en formato PAdES y el PDF firmado volvió a la página para descargarlo. Adobe detectó la firma y confirmó que el documento no había sido modificado después de firmar; la identidad aparecía como desconocida porque Adobe no confiaba en la cadena del certificado en su propia lista, y la hora procedía del reloj del equipo, sin sello de tiempo.
 
 Todavía no es el editor completo ni una aplicación terminada.
 
