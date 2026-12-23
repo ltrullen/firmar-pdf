@@ -35,6 +35,7 @@ La prueba no configura servidores intermedios de AutoFirma. La comunicación ent
 - El certificado y su clave privada nunca salen del ordenador ni pasan por esta aplicación.
 - Código abierto para que cualquiera pueda comprobar lo anterior.
 - Sin gasto para la persona usuaria y sin compromiso elevado para quien lo mantiene.
+- Mensajes claros y sin asustar: distinguir siempre entre «el documento ha cambiado», «no conozco a quien emitió el certificado» y «la hora no está sellada por una autoridad». Nada de «hay al menos una firma que presenta problemas» cuando el documento está íntegro.
 
 ## Licencia
 
