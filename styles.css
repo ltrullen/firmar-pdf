@@ -262,3 +262,12 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
   box-shadow: 0 8px 22px rgb(60 45 20 / 0.16);
   backdrop-filter: blur(3px);
 }
+
+/* Barra compacta en una fila */
+.toolbar { gap: 0.45rem; padding-top: 0.55rem; padding-bottom: 0.55rem; flex-wrap: nowrap; overflow-x: auto; }
+.toolbar .button { padding: 0.45rem 0.8rem; font-size: 0.98rem; white-space: nowrap; }
+.brand { font-size: 1.15rem; white-space: nowrap; }
+.pdf-name { font-size: 0.92rem; white-space: nowrap; }
+.statusbar { padding-top: 0.45rem; }
+.statusbar .status { font-size: 0.95rem; }
+#downloadArea a { padding: 0.45rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
