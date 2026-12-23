@@ -347,3 +347,8 @@ details.menu[open] .menu-panel {
 .toolbar details.menu:last-of-type .menu-panel { left: auto; right: 0; }
 .placement.digital { pointer-events: auto; }
 .placement.digital span { pointer-events: none; }
+
+/* La banda de estado, entera bajo la barra, sin recortes */
+.statusbar { top: 4.15rem; z-index: 45; }
+#downloadArea { display: flex; align-items: center; }
+#downloadArea a { margin-top: 0; }

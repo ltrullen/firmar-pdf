@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>firmar-pdf — Firmar un PDF sin líos</title>
   <meta name="description" content="Editor libre y gratuito para firmar PDFs con tus firmas guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
-  <link rel="stylesheet" href="styles.css?v=20261223-12">
+  <link rel="stylesheet" href="styles.css?v=20261223-13">
 </head>
 <body>
   <nav class="toolbar" aria-label="Herramientas">
@@ -51,7 +51,7 @@
         <p class="muted">La firma digital oficial, con tu certificado instalado, mediante AutoFirma. La elección del certificado y el PIN ocurren en AutoFirma, nunca en esta página.</p>
         <p class="notice">En la última página verás una <strong>simulación</strong> de la firma digital: puedes arrastrarla a su sitio. El texto real lo pone AutoFirma con tu certificado al firmar.</p>
         <button id="placeDigital" class="button wide" type="button" data-help="Coloca en el documento el recuadro donde aparecerá la firma digital, para que no tape nada importante.">Colocar la firma digital</button>
-        <button id="signCertificate" class="button primary wide" type="button">Firmar y descargar</button>
+        <button id="signCertificate" class="button primary wide" type="button">Firmar con certificado</button>
         <p class="muted small">Si no has abierto ningún PDF, se firmará el documento de prueba incluido. Si has colocado tus firmas, se incluirán antes de sellar con el certificado.</p>
       </div>
     </details>
@@ -89,7 +89,7 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/autoscript.js"></script>
-  <script type="module" src="app.js?v=20261223-12"></script>
+  <script type="module" src="app.js?v=20261223-13"></script>
   <script>
     // Solo un menú abierto a la vez; clic fuera lo cierra.
     const menus = document.querySelectorAll('details.menu');
