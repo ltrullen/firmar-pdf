@@ -451,7 +451,7 @@ els.overlay.addEventListener('pointerdown', (event) => {
   state.selectedPlacementId = placement.id;
   state.digitalSelected = false;
   state.selectedSignatureId = null; // un clic, una firma: no estampar al clicar de nuevo
-  renderSignatureList();
+  renderSignatures();
   renderPlacements();
   updateControls();
   setStatus('Firma colocada. Arrástrala, ajusta su tamaño y pulsa «Aceptar». Para poner otra, elige de nuevo tu firma en «Mi firma».');
