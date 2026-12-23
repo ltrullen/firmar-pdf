@@ -563,7 +563,7 @@ function startDragDigital(event) {
   window.addEventListener('pointerup', up);
 }
 
-els.placeDigital.addEventListener('click', async () => {
+els.placeDigital?.addEventListener('click', async () => {
   if (!state.pdfDoc) {
     setStatus('Primero abre un PDF. Sin documento, la firma digital de prueba va al final de su única página.');
     return;
@@ -887,23 +887,3 @@ loadSignatures();
 updateControls();
 
 
-// Menús de la barra superior: se abren al pasar el ratón y también con clic (pantallas táctiles).
-for (const menu of document.querySelectorAll('.menu')) {
-  const button = menu.querySelector('.menu-button');
-  button.addEventListener('click', () => {
-    const wasOpen = menu.classList.contains('open');
-    document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
-    if (!wasOpen) {
-      menu.classList.add('open');
-      const panel = menu.querySelector('.menu-panel');
-      const rect = button.getBoundingClientRect();
-      panel.style.top = `${rect.bottom + 8}px`;
-      panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - panel.offsetWidth - 8))}px`;
-    }
-  });
-}
-document.addEventListener('click', (event) => {
-  if (!event.target.closest('.menu')) {
-    document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
-  }
-});

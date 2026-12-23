@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>firmar-pdf — Firmar un PDF sin líos</title>
   <meta name="description" content="Editor libre y gratuito para firmar PDFs con firmas de tampón guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
-  <link rel="stylesheet" href="styles.css?v=20261223-3">
+  <link rel="stylesheet" href="styles.css?v=20261223-4">
 </head>
 <body>
   <nav class="toolbar" aria-label="Herramientas">
@@ -89,6 +89,28 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/autoscript.js"></script>
-  <script type="module" src="app.js?v=20261223-3"></script>
+  <script type="module" src="app.js?v=20261223-4"></script>
+  <script>
+    // Menús de la barra: script propio, independiente del resto de la aplicación.
+    document.querySelectorAll('.menu').forEach((menu) => {
+      const button = menu.querySelector('.menu-button');
+      const panel = menu.querySelector('.menu-panel');
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+        if (!wasOpen) {
+          menu.classList.add('open');
+          const rect = button.getBoundingClientRect();
+          panel.style.top = (rect.bottom + 8) + 'px';
+          panel.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - panel.offsetWidth - 8)) + 'px';
+        }
+      });
+      panel.addEventListener('click', (event) => event.stopPropagation());
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+    });
+  </script>
 </body>
 </html>
