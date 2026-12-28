@@ -385,3 +385,13 @@ button:disabled { opacity: 0.45; }
 .toolbar { flex-wrap: nowrap; gap: 0.35rem; padding-left: 0.8rem; padding-right: 0.8rem; }
 .toolbar .button { padding: 0.42rem 0.65rem; font-size: 0.95rem; }
 .brand { font-size: 1.05rem; }
+
+/* Aviso que debe cantar: el PDF ya viene firmado con certificado. */
+.statusbar .status.aviso {
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-weight: 700;
+  color: #78350f;
+}

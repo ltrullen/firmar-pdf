@@ -1,8 +1,8 @@
 // firmar-pdf sin conexión: solo guarda los archivos de la propia página.
 // Nunca guarda documentos del usuario ni firmas: eso vive en su navegador.
-const CACHE = 'firmar-pdf-v20261228-2';
+const CACHE = 'firmar-pdf-v20261228-3';
 const ARCHIVOS = [
-  './', 'index.html', 'styles.css?v=20261228-2', 'app.js?v=20261228-2',
+  './', 'index.html', 'styles.css?v=20261228-3', 'app.js?v=20261228-3',
   'manifest.webmanifest', 'icon.svg',
   'vendor/pdf-lib.min.js', 'vendor/autoscript.js',
   'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs',

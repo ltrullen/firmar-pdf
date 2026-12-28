@@ -45,8 +45,9 @@ const state = {
   renderTask: null,
 };
 
-function setStatus(message) {
+function setStatus(message, aviso = false) {
   els.status.textContent = message;
+  els.status.classList.toggle('aviso', aviso);
 }
 
 function uid() {
@@ -305,11 +306,11 @@ async function openPdf(file) {
     await renderPage();
     updateControls();
     const avisoFirmado = pdfPareceFirmado(state.pdfBytes)
-      ? ' Ojo: este PDF ya parece firmado con certificado; estampar encima puede romper esa firma anterior. Firmar con certificado otra vez sí añade una firma nueva.'
+      ? ' \u26a0\ufe0f Ojo: este PDF ya parece firmado con certificado; estampar encima puede romper esa firma anterior. Firmar con certificado otra vez sí añade una firma nueva.'
       : '';
     setStatus((selectedSignature()
       ? 'Documento abierto. Haz clic donde quieras colocar la firma elegida.'
-      : 'Documento abierto. Añade o elige una de tus firmas, o firma con certificado.') + avisoFirmado);
+      : 'Documento abierto. Añade o elige una de tus firmas, o firma con certificado.') + avisoFirmado, Boolean(avisoFirmado));
   } catch (error) {
     console.error(error);
     setStatus('No he podido abrir ese PDF. Si tiene contraseña, quítasela primero en tu lector habitual.');
