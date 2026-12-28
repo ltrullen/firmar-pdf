@@ -211,6 +211,17 @@ footer { padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem; color: var(--muted); max-widt
   border-radius: 12px;
   padding: 0.65rem 0.8rem;
 }
+.mobile-notice { display: none; }
+@media (max-width: 860px) {
+  .mobile-notice {
+    display: block;
+    margin: 0.7rem clamp(1rem, 4vw, 2.5rem) 0;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 12px;
+    padding: 0.65rem 0.8rem;
+  }
+}
 .layout { grid-template-columns: 1fr; padding-top: 0.8rem; }
 .viewer { order: 0; }
 
