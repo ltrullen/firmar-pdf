@@ -1,6 +1,6 @@
 # firmar-pdf
 
-![firmar-pdf: firmar un PDF gratis, sin líos](og-image.png)
+![firmar-pdf: firmar un PDF gratis, sin líos](og-image.svg)
 
 Servicio público, gratuito y libre para firmar archivos PDF:
 
