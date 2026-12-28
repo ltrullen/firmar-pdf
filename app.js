@@ -282,6 +282,11 @@ els.importInput.addEventListener('change', async () => {
 });
 
 // ---------- PDF: abrir y mostrar ----------
+function pdfPareceFirmado(bytes) {
+  const texto = new TextDecoder('latin1').decode(bytes);
+  return /\/ByteRange\s*\[/.test(texto) && /\/Sig\b/.test(texto);
+}
+
 async function openPdf(file) {
   if (!file) return;
   try {
@@ -299,9 +304,12 @@ async function openPdf(file) {
     els.pdfName.textContent = `${file.name} · ${state.pdfDoc.numPages} página${state.pdfDoc.numPages === 1 ? '' : 's'}`;
     await renderPage();
     updateControls();
-    setStatus(selectedSignature()
+    const avisoFirmado = pdfPareceFirmado(state.pdfBytes)
+      ? ' Ojo: este PDF ya parece firmado con certificado; estampar encima puede romper esa firma anterior. Firmar con certificado otra vez sí añade una firma nueva.'
+      : '';
+    setStatus((selectedSignature()
       ? 'Documento abierto. Haz clic donde quieras colocar la firma elegida.'
-      : 'Documento abierto. Añade o elige una de tus firmas, o firma con certificado.');
+      : 'Documento abierto. Añade o elige una de tus firmas, o firma con certificado.') + avisoFirmado);
   } catch (error) {
     console.error(error);
     setStatus('No he podido abrir ese PDF. Si tiene contraseña, quítasela primero en tu lector habitual.');
@@ -408,6 +416,10 @@ function renderPlacements() {
     element.style.height = `${digitalHeightFraction() * 100}%`;
     const hoy = new Date().toLocaleDateString('es-ES');
     element.innerHTML = `<span>✍ Firma digital (simulación)<br>Firmado por tu certificado el ${hoy}<br><small>Arrástrame a mi sitio</small></span>`;
+    element.tabIndex = 0;
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', 'Recuadro de la firma digital. Usa las flechas del teclado para moverlo.');
+    element.addEventListener('keydown', (event) => moverConTeclado(event, state.digitalPlacement, digitalHeightFraction()));
     element.addEventListener('pointerdown', startDragDigital);
     els.overlay.append(element);
   }
@@ -424,6 +436,10 @@ function renderPlacements() {
     img.src = signature.dataUrl;
     img.alt = signature.name;
     element.append(img);
+    element.tabIndex = 0;
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', `Firma ${signature.name} colocada. Usa las flechas del teclado para moverla.`);
+    element.addEventListener('keydown', (event) => moverConTeclado(event, placement, placementHeightFraction(placement)));
     element.addEventListener('pointerdown', (event) => startDrag(event, placement));
     els.overlay.append(element);
   }
@@ -531,6 +547,17 @@ els.placeDigital?.addEventListener('click', async () => {
   document.querySelectorAll('details.menu').forEach((m) => { m.open = false; });
   setStatus('Recuadro de la firma digital en la última página. Arrástralo a su sitio, ajusta su tamaño si hace falta y pulsa «Aceptar». Después firma con certificado.');
 });
+
+function moverConTeclado(event, objeto, alto) {
+  const paso = event.shiftKey ? 0.05 : 0.01;
+  let usado = true;
+  if (event.key === 'ArrowLeft') objeto.x = clamp(objeto.x - paso, 0, 1 - objeto.width);
+  else if (event.key === 'ArrowRight') objeto.x = clamp(objeto.x + paso, 0, 1 - objeto.width);
+  else if (event.key === 'ArrowUp') objeto.y = clamp(objeto.y - paso, 0, 1 - alto);
+  else if (event.key === 'ArrowDown') objeto.y = clamp(objeto.y + paso, 0, 1 - alto);
+  else usado = false;
+  if (usado) { event.preventDefault(); renderPlacements(); }
+}
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -825,7 +852,16 @@ els.signCertificate.addEventListener('click', async () => {
       },
       (errorType, errorMessage) => {
         console.error(errorType, errorMessage);
-        setStatus('AutoFirma no ha podido firmar. Comprueba que AutoFirma está instalado y actualizado, y vuelve a intentarlo. Si el problema sigue, copia el mensaje de error de la consola sin incluir tu certificado ni tu PIN.');
+        const detalle = `${errorType || ''} ${errorMessage || ''}`.toLowerCase();
+        if (/cancel|anulad|user.*abort/.test(detalle)) {
+          setStatus('Has cancelado la firma en AutoFirma. No se ha firmado nada; puedes volver a intentarlo cuando quieras.');
+        } else if (/expired|caducad|not.*valid|revocad/.test(detalle)) {
+          setStatus('AutoFirma ha rechazado el certificado: puede estar caducado, revocado o no ser válido para firmar. Compruébalo en AutoFirma y elige otro certificado si tienes.');
+        } else if (/pin|password|contrase/.test(detalle)) {
+          setStatus('AutoFirma no ha aceptado el PIN o la contraseña del certificado. Vuelve a intentarlo y escríbelo solo en la ventana de AutoFirma, nunca en esta página.');
+        } else {
+          setStatus('AutoFirma no ha respondido. Lo más probable es que no esté instalado o esté desactualizado: instálalo gratis desde firmaelectronica.gob.es, reinicia el navegador y vuelve a intentarlo. En el móvil, la firma con certificado no funciona aquí: usa la app Autofirma o un ordenador.');
+        }
       },
     );
   } catch (error) {
@@ -838,3 +874,19 @@ loadSignatures();
 updateControls();
 
 
+
+// Solo un menú abierto a la vez; clic fuera lo cierra.
+const menus = document.querySelectorAll('details.menu');
+menus.forEach((menu) => {
+  menu.addEventListener('toggle', () => {
+    if (menu.open) menus.forEach((other) => { if (other !== menu) other.open = false; });
+  });
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('details.menu')) menus.forEach((menu) => { menu.open = false; });
+});
+
+// Sin conexión tras la primera visita (solo los archivos de la propia página).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* la página funciona igual sin él */ });
+}

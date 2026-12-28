@@ -1,0 +1,14 @@
+{
+  "name": "firmar-pdf — Firmar un PDF sin líos",
+  "short_name": "firmar-pdf",
+  "description": "Firma PDFs gratis con tus firmas guardadas o con certificado digital mediante AutoFirma. Sin subir documentos a ningún servidor.",
+  "lang": "es-ES",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#9a3412",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -3,9 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>firmar-pdf — Firmar un PDF sin líos</title>
-  <meta name="description" content="Editor libre y gratuito para firmar PDFs con tus firmas guardadas o con certificado digital mediante AutoFirma. Todo ocurre en tu ordenador.">
-  <link rel="stylesheet" href="styles.css?v=20261228-1">
+  <title>Firmar un PDF gratis con certificado digital o firma manuscrita — firmar-pdf</title>
+  <meta name="description" content="Firma un PDF gratis en España: varias firmas manuscritas guardadas o firma electrónica oficial con tu certificado digital mediante AutoFirma. Sin cuenta, sin suscripción y sin subir el documento a ningún servidor.">
+  <link rel="canonical" href="https://ltrullen.github.io/firmar-pdf/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="firmar-pdf">
+  <meta property="og:title" content="Firmar un PDF gratis, sin líos">
+  <meta property="og:description" content="Varias firmas manuscritas guardadas o firma oficial con certificado digital mediante AutoFirma. Sin cuenta y sin subir tu documento a ningún servidor.">
+  <meta property="og:url" content="https://ltrullen.github.io/firmar-pdf/">
+  <meta property="og:image" content="https://ltrullen.github.io/firmar-pdf/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firmar un PDF gratis, sin líos">
+  <meta name="twitter:description" content="Servicio público, gratuito y libre para firmar PDFs en España.">
+  <meta name="twitter:image" content="https://ltrullen.github.io/firmar-pdf/og-image.png">
+  <meta name="theme-color" content="#9a3412">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Información para agentes y modelos de lenguaje">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' ws://127.0.0.1:* wss://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"firmar-pdf","url":"https://ltrullen.github.io/firmar-pdf/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-ES","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://eupl.eu/1.2/en/","author":{"@type":"Person","name":"Luis Trullén Gas","url":"https://trullen.com"},"description":"Servicio público, gratuito y libre para firmar PDFs en España con varias firmas manuscritas guardadas o con certificado digital mediante AutoFirma, sin subir documentos a ningún servidor."}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261228-2">
 </head>
 <body>
   <nav class="toolbar" aria-label="Herramientas">
@@ -93,18 +115,6 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/autoscript.js"></script>
-  <script type="module" src="app.js?v=20261223-19"></script>
-  <script>
-    // Solo un menú abierto a la vez; clic fuera lo cierra.
-    const menus = document.querySelectorAll('details.menu');
-    menus.forEach((menu) => {
-      menu.addEventListener('toggle', () => {
-        if (menu.open) menus.forEach((other) => { if (other !== menu) other.open = false; });
-      });
-    });
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('details.menu')) menus.forEach((menu) => { menu.open = false; });
-    });
-  </script>
+  <script type="module" src="app.js?v=20261228-2"></script>
 </body>
 </html>
