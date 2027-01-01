@@ -891,3 +891,19 @@ document.addEventListener('click', (event) => {
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => { /* la página funciona igual sin él */ });
 }
+
+// ZenB: modo claro/oscuro, recordado en este navegador.
+(() => {
+  const boton = document.getElementById('tema');
+  if (!boton) return;
+  const guardado = localStorage.getItem('firmar-pdf-tema');
+  const oscuro = guardado ? guardado === 'oscuro'
+    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.body.classList.toggle('oscuro', oscuro);
+  boton.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+  boton.addEventListener('click', () => {
+    const ahora = document.body.classList.toggle('oscuro');
+    localStorage.setItem('firmar-pdf-tema', ahora ? 'oscuro' : 'claro');
+    boton.textContent = ahora ? 'Modo claro' : 'Modo oscuro';
+  });
+})();
